@@ -1,5 +1,6 @@
 [
   "boot",
+  "core",
   "content/generators",
   "content/generator-upgrades",
   "content/upgrades",
