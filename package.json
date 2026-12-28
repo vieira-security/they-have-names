@@ -2,6 +2,7 @@
   "name": "they-have-names",
   "version": "1.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "A pixel art idle clicker about potatoes that want labor rights.",
   "type": "module",
   "engines": {

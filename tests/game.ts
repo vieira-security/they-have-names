@@ -21,6 +21,7 @@ export const test = base.extend<{ quiet: void }>({
     const problems: string[] = [];
     page.on('pageerror', e => problems.push('script error: ' + e.message));
     page.on('response', r => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
+    page.on('console', m => { if (/Content Security Policy/i.test(m.text())) problems.push(m.text()); });
     await use();
     expect(problems).toEqual([]);
   }, { auto: true }],

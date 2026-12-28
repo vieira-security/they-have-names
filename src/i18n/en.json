@@ -238,7 +238,9 @@
   "Custa ${x[3]} sementes. Os poderes são escolhidos quando você replanta.": "Costs ${x[3]} seeds. You choose powers when you replant.",
   "Escolha seus poderes para a próxima vida. Eles ficam para sempre. Semente que sobrar se perde.": "Choose your powers for the next life. They are yours forever. Leftover seeds are lost.",
   "Olhe à vontade e planeje. Os poderes são escolhidos quando você replanta.": "Look around and plan ahead. You choose powers when you replant.",
-  "${S.asc?'Nascer de novo':'Voltar para a fazenda'}": "${S.asc?'Be born again':'Back to the farm'}"
+  "${S.asc?'Nascer de novo':'Voltar para a fazenda'}": "${S.asc?'Be born again':'Back to the farm'}",
+  "<a href=\"privacidade.html\" target=\"_blank\" rel=\"noopener\">Privacidade</a>": "<a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy</a>",
+  "<a href=\"termos.html\" target=\"_blank\" rel=\"noopener\">Termos de uso</a>": "<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Terms of use</a>"
  },
  "falas": {
   "Quintal": "Backyard",
