@@ -74,7 +74,7 @@ Publishing a GitHub release attaches a `.zip` ready for game portals and, when c
 
 - Music: *Apple Cider* by Zane Little Music (CC0)
 - Font: Jersey 20 ([license](public/fonte-LICENCA.txt))
-- Icons and key art: made with AI image tools, then cut, cleaned and animated for the game
+- Icons and key art: made with Gabriel Vieira, then cut, cleaned and animated for the game
 - Code: written with AI assistance (Claude)
 
 Made by [Gabriel Vieira](https://github.com/vieira-security). All rights reserved for the game's name, text and art.
