@@ -1,0 +1,45 @@
+name: Publish
+
+# Started by the Tests workflow once everything passes, or by hand.
+# main goes to the site; dev goes to /beta/, with its own save slot.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: main
+      - uses: actions/checkout@v7
+        id: dev
+        continue-on-error: true
+        with:
+          ref: dev
+          path: dev
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node main/scripts/build.mjs
+      - if: steps.dev.outcome == 'success'
+        run: node dev/scripts/build.mjs --beta && mv dev/dist main/dist/beta
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: main/dist
+      - uses: actions/deploy-pages@v5
+        id: pages

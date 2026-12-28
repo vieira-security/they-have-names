@@ -1,0 +1,35 @@
+name: Release
+
+# Publishing a GitHub release attaches a .zip any HTML5 game portal accepts.
+# It also goes to itch.io when the repository has the ITCH_TARGET variable (user/game)
+# and the BUTLER_API_KEY secret.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+      ITCH_TARGET: ${{ vars.ITCH_TARGET }}
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/build.mjs
+      - run: cd dist && zip -qr "../they-have-names-$TAG.zip" .
+      - run: gh release upload "$TAG" "they-have-names-$TAG.zip" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Send to itch.io
+        if: env.ITCH_TARGET != '' && env.BUTLER_API_KEY != ''
+        run: |
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler && chmod +x butler/butler
+          ./butler/butler push dist "$ITCH_TARGET:html5" --userversion "$TAG"

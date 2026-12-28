@@ -1,0 +1,8 @@
+/* ---------- DESAFIOS ---------- */
+let escolha='';
+function telaReplantar(){const n=sementes();if(n+livre()<2)return;escolha='';
+  janela(`<h2>Replantar</h2><p>Você perde ${F(S.b)} batatas, os geradores, as melhorias e os direitos.</p><p class="ga">Você leva ${n+livre()} sementes para usar na árvore.</p><h3>Como vai ser a próxima vida?</h3><div id="dsl">${[['','Vida normal','Sem regra nenhuma.'],...DES].map(d=>`<button class="op ${d[0]?'':'on'}" data-d="${d[0]}">${d[0]?tipoImg(d[3],!S.dv[d[0]]):MI24.muda}<span>${d[1]}<small>${d[2]}${d[0]?S.dv[d[0]]?' Já vencido.':' Prêmio: batata '+TIPOS[d[3]].n.toLowerCase()+'.':''}</small></span></button>`).join('')}</div><p>Para vencer um desafio, chegue à Era 6.</p>`,[['Ainda não',null],['Replantar',()=>replantar(escolha),'y']])}
+$('dlg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){escolha=b.dataset.d;document.querySelectorAll('#dsl .op').forEach(o=>cls(o,'on',o===b));toca('ok')}});
+function vence(){S.dt=S.dt?Math.min(S.dt,S.t):S.t;const d=DES.find(d=>d[0]===S.des),novo1=!S.dv[d[0]];S.des='';S.dv[d[0]]=1;if(!started)return;toca('era');manchete('Impossível: fazenda vence o desafio "'+d[1]+'". Batatas pedem revanche.');
+  if(novo1)setTimeout(()=>{if(!$('dlg').open&&!$('fim').className)janela(`${tipoImg(d[3])}<h2>Desafio vencido</h2><p>"${d[1]}" ficou para trás e a regra acabou. Você liberou a batata ${TIPOS[d[3]].n.toLowerCase()}: ${TIPOS[d[3]].b.toLowerCase()}</p>`,[['Depois',null],['Usar agora',()=>act('p'+d[3]),'y']])},3600);else diz('Desafio vencido',d[1]+'. De novo. Exibido.')}
+const tipoImg=(i,som)=>img(grande(0,2,0,i)).replace('class="px"',`class="px ${som?'sb':''}"`);

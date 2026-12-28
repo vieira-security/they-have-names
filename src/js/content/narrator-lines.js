@@ -1,0 +1,11 @@
+/* ---------- NARRADOR: cada era mais preocupado ---------- */
+const NARR=[['É só uma batata. Batatas são seguras.','Que tarde calma. Aproveite.','Eu narro isto todo dia. Nunca dá problema.'],
+['Os vizinhos estão olhando. Acene.','É bastante batata. Mas ainda é uma quantidade normal.','Os tratores parecem felizes. Tratores ficam felizes?'],
+['Você ouviu isso? Não? Ótimo. Eu também não.','Ninguém precisa de tantos chips. Ninguém.','Vou anotar a hora. Só por precaução.'],
+['Elas parecem... felizes? Batatas não deveriam parecer felizes.','Aquela se mexeu. Eu vi. Não me peça para repetir.','Não faça contato visual com a terceira da esquerda.'],
+['Elas me perguntaram quem eu sou. Eu não soube responder.','O sindicato pediu para revisar minhas falas.','Fui à missa delas. A homilia era sobre mim.'],
+['O presidente me nomeou Narrador Oficial. Não pude recusar.','Tudo vai bem. Esta frase foi aprovada pelo governo.','Você ainda acha que está no comando. Que bonito.'],
+['Daqui de cima dá para ver a Terra. Ela está ficando marrom.','No espaço ninguém ouve você descascar.','Elas não usam capacete por necessidade. É por educação.'],
+['Eu também tenho casca. Descobri hoje cedo.','Não há mais narrador. Só raiz.','Olhe para suas mãos. Olhe bem. Isso. Batata.']];
+ACH.push(['cem','Cem cabos','Tenha 100 enxadas',()=>S.g[0]>=100],['tod','Coleção completa','Tenha ao menos um de cada gerador',()=>S.g.every(x=>x)],['ric','Barão do amido','Junte 1 bilhão de batatas',()=>S.b>=1e9],['vin','Consumista','Tenha 20 melhorias na mesma vida',()=>Object.keys(S.u).length>=20],['cac','Caçador de raras','Pegue 50 batatas raras',()=>S.raras>=50],['exo','Exterminador gentil','Espante 25 pragas',()=>S.prg>=25],['con','Conselheiro','Responda 10 decisões',()=>S.dc>=10],['sin','Mão fechada','Passe por 3 greves',()=>S.greves>=3],['mis','Dia cheio','Complete as 3 missões de um dia',()=>S.md>0],['sem','Botânico','Compre 4 poderes na árvore',()=>Object.keys(S.tree).length>=4],['flo','Árvore em flor','Compre 16 poderes na árvore',()=>Object.keys(S.tree).length>=16],['vid','Quinta geração','Replante 5 vezes',()=>S.res>=5],['fer','Batata quente','Ferva a batata 10 vezes',()=>S.qt>=10],['dsf','Só pelo desafio','Vença um desafio',()=>Object.keys(S.dv).length>0],['col','Feira completa','Libere todos os tipos de batata',()=>Object.keys(S.dv).length>=4]);
+
