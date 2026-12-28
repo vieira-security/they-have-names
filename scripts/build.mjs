@@ -4,6 +4,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildSync } from 'esbuild';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
@@ -12,9 +13,15 @@ const swap = (text, from, to) => {
   return text.split(from).join(to);
 };
 
+/** src/core is TypeScript. It becomes one `Core` object the other scripts can call. */
+const core = () => buildSync({
+  entryPoints: [join(root, 'src/core/index.ts')], bundle: true, write: false, format: 'iife', globalName: 'Core',
+  target: 'es2021', legalComments: 'none', charset: 'utf8',
+}).outputFiles[0].text;
+
 /** The Portuguese page: template + styles + every script in order.json, in the same scope. */
 export function page() {
-  const js = JSON.parse(read('src/js/order.json')).map(n => read(`src/js/${n}.js`)).join('');
+  const js = JSON.parse(read('src/js/order.json')).map(n => n === 'core' ? core() : read(`src/js/${n}.js`)).join('');
   return read('src/page.html')
     .replace(/\{\{style:([\w-]+)\}\}/g, (_, n) => read(`src/styles/${n}.css`))
     .replace('{{js}}', () => js);

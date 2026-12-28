@@ -20,11 +20,12 @@ A pixel art idle clicker. You tap a potato, hire more potatoes, and at some poin
 
 ## How it is built
 
-Plain JavaScript, Canvas 2D and Web Audio. No engine, no framework and no runtime dependency: the whole game is one HTML file plus a few images. That keeps it light on cheap phones and easy to upload to any game portal.
+JavaScript and TypeScript, Canvas 2D and Web Audio. No engine, no framework and no runtime dependency: the whole game is one HTML file plus a few images. That keeps it light on cheap phones and easy to upload to any game portal.
 
 ```
 src/page.html        page skeleton
 src/styles/          CSS, loaded in order
+src/core/            prices, seeds and mood as pure TypeScript functions
 src/js/order.json    order in which the scripts are joined
 src/js/content/      generators, upgrades, tree, achievements: balance lives here
 src/js/state/        save data, production and cost formulas
@@ -33,12 +34,15 @@ src/js/ui/           screens, stage, field animations
 src/js/art/          palette and sprites
 src/i18n/en.json     English text; the build fails if a line is missing
 public/              images, music, manifests, service worker
-tests/               Playwright tests in TypeScript
-scripts/             build, local server, pacing simulator
+tests/unit/          Vitest tests for src/core
+tests/               Playwright tests that play the game
+scripts/             build, test server, pacing simulator
 tools/               icon sheet cutter and sprite encoder (Python)
 ```
 
-The scripts share one scope on purpose, so a file can use what an earlier one declared. Code comments and identifiers are in Portuguese, the language the game was first written in.
+The scripts share one scope on purpose, so a file can use what an earlier one declared. Code comments and identifiers there are in Portuguese, the language the game was first written in.
+
+The game is moving to TypeScript one piece at a time: logic leaves `src/js`, becomes a pure function in `src/core` and gets unit tests. The economy went first.
 
 ## Run it
 
@@ -46,8 +50,8 @@ Needs Node 20 or newer.
 
 ```bash
 npm install
-npm run dev        # http://localhost:4173, rebuilt on every refresh
-npm test           # first time: npx playwright install chromium
+npm run dev        # http://localhost:5173 (Portuguese) and /en/, reloads as you edit
+npm test           # unit and browser tests; first time: npx playwright install chromium
 npm run pacing     # how many hours a playthrough takes
 npm run build      # release build in dist/
 ```
