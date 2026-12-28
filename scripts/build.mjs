@@ -35,7 +35,7 @@ export function page() {
 
 /** The English page. Fails listing every string that has no translation. */
 export function translate(html) {
-  const { trechos, falas } = JSON.parse(read('src/i18n/en.json'));
+  const { trechos, falas } = JSON.parse(read('src/i18n/en.json').replaceAll(ORIGINAL, SITE));
   const missing = [];
   let s = html.replace(/<script>\/\* quem chega[\s\S]*?<\/script>\n/, '');
   if (s === html) throw new Error('build: language redirect not found');

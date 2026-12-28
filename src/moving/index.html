@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>They Have Names</title>
+<link rel="canonical" href="{{new}}{{lang}}">
+<meta property="og:title" content="They Have Names"><meta property="og:description" content="A pixel art idle clicker about potatoes that want labor rights."><meta property="og:url" content="{{new}}{{lang}}"><meta property="og:image" content="{{new}}{{image}}">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{background:#24130c;color:#fff3dc;font:20px/1.5 system-ui;display:grid;place-items:center;min-height:90vh;margin:0;padding:20px;text-align:center}a{color:#f0b93f}</style></head>
+<body><p>They Have Names moved to <a id="go" href="{{new}}{{lang}}">{{host}}</a>, and your farm goes with you.<br><span lang="pt-BR">O jogo mudou de endereço, e sua fazenda vai junto.</span></p>
+<script>
+/* browsers keep saves per address: hand the farm over after the #, which is never sent to any server */
+(function () {
+  var to = '{{new}}{{lang}}', save = null;
+  try {
+    if (!'{{lang}}' && localStorage.getItem('batata-idioma') === 'en') to += 'en/';
+    save = localStorage.getItem('batata-clicker');
+    if (save) to += '#fazenda=BATATA1.' + btoa(String.fromCharCode.apply(null, new TextEncoder().encode(save)));
+  } catch (e) {}
+  document.getElementById('go').href = to;
+  location.replace(to);
+})();
+</script></body></html>

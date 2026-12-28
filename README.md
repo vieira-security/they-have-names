@@ -4,7 +4,7 @@
 
 A pixel art idle clicker. You tap a potato, hire more potatoes, and at some point the workforce has demands.
 
-**[Play it in your browser](https://vieira-security.github.io/they-have-names/en/)**, on a phone or computer. It is free, needs no account and also works offline.
+**[Play it in your browser](https://theyhavenames.app/en/)**, on a phone or computer. It is free, needs no account and also works offline.
 
 | Hire some help | They go on strike | Be born again |
 |:---:|:---:|:---:|
@@ -69,8 +69,8 @@ Every push runs the same checks, and nothing is published if one of them fails:
 
 | Branch | Goes to | Save slot |
 |---|---|---|
-| `dev` | [`/beta/`](https://vieira-security.github.io/they-have-names/beta/en/) | separate, for testing |
-| `main` | [the site](https://vieira-security.github.io/they-have-names/en/) | the real one |
+| `dev` | [`/beta/`](https://theyhavenames.app/beta/en/) | separate, for testing |
+| `main` | [the site](https://theyhavenames.app/en/) | the real one |
 
 Publishing a GitHub release attaches a `.zip` ready for game portals and, when configured, sends it to itch.io.
 
