@@ -37,6 +37,7 @@ jobs:
       - run: npm ci && npm run build
         working-directory: main
       - if: steps.dev.outcome == 'success'
+        continue-on-error: true # a broken test version must never stop the real one
         run: npm ci && npm run build:beta && mv dist ../main/dist/beta
         working-directory: dev
       - uses: actions/configure-pages@v6
