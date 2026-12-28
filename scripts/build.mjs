@@ -76,8 +76,8 @@ export function translate(html) {
 }
 
 const CONTACT = {
-  pt: 'Escreva em <a href="https://github.com/vieira-security/they-have-names/issues" rel="noopener">github.com/vieira-security/they-have-names/issues</a>. As mensagens lá são públicas, então não coloque dados pessoais.',
-  en: 'Write at <a href="https://github.com/vieira-security/they-have-names/issues" rel="noopener">github.com/vieira-security/they-have-names/issues</a>. Messages there are public, so do not include personal data.',
+  pt: 'Escreva em <a href="https://github.com/vieira-security/theyhavenames/issues" rel="noopener">github.com/vieira-security/theyhavenames/issues</a>. As mensagens lá são públicas, então não coloque dados pessoais.',
+  en: 'Write at <a href="https://github.com/vieira-security/theyhavenames/issues" rel="noopener">github.com/vieira-security/theyhavenames/issues</a>. Messages there are public, so do not include personal data.',
 };
 /** Privacy and terms, in both languages: { 'privacidade.html': html, 'en/privacy.html': html, ... } */
 export function legal() {
