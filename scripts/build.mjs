@@ -125,6 +125,7 @@ export function build({ out = 'dist', isBeta = false, isAndroid = false } = {}) 
   write('index.html', pt);
   write('en/index.html', en);
   for (const [p, html] of Object.entries(legal())) write(p, html);
+  if (!isAndroid) writeFileSync(join(dir, 'versao.json'), JSON.stringify({ v: JSON.parse(read('package.json')).version }));
   writeFileSync(join(dir, 'sw.js'), f(read('public/sw.js')));
   if (isAndroid) for (const p of ['sw.js', 'previa.png', 'en/preview.png', 'manifest.webmanifest', 'en/manifest.webmanifest']) rmSync(join(dir, p));
   return dir;

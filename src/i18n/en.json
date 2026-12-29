@@ -261,7 +261,9 @@
   "['loja',MI24.loja,'Loja'],['mid',MI24.plac,'Humor'],['alb',MI24.trof,'Missões'],['sem',MI24.muda,'<span id=\"nmq\"></span>Sementes']": "['loja',MI24.loja,'Shop'],['mid',MI24.plac,'Mood'],['alb',MI24.trof,'Missions'],['sem',MI24.muda,'<span id=\"nmq\"></span>Seeds']",
   "'Elas voltaram','A expedição chegou e trouxe alguma coisa. Abra a mala, lá em cima.'": "'They\\'re back','The expedition returned and brought something. Open the suitcase at the top.'",
   "'Expedições','Elas querem viajar. Escolha o destino na mala, lá em cima.'": "'Expeditions','They want to travel. Pick a destination in the suitcase at the top.'",
-  "<p>As expedições abrem na Era 6. As peças do museu ficam com você em todas as vidas.</p>": "<p>Expeditions open in Era 6. Museum pieces stay with you in every life.</p>"
+  "<p>As expedições abrem na Era 6. As peças do museu ficam com você em todas as vidas.</p>": "<p>Expeditions open in Era 6. Museum pieces stay with you in every life.</p>",
+  "Tem versão nova. <b>Atualizar</b>": "New version available. <b>Update</b>",
+  "aria-label=\"Agora não\"": "aria-label=\"Not now\""
  },
  "falas": {
   "Quintal": "Backyard",
@@ -1373,6 +1375,7 @@
   "Em fevereiro: bandeirinhas, confete, carro alegórico e chapéu de festa para todo mundo.": "In February: bunting, confetti, a parade float and party hats for everyone.",
   "As foliãs voltam em fevereiro.": "Party potatoes come back in February.",
   "Batatas foliãs estão soltas até o fim de fevereiro. Pegue uma!": "Party potatoes are on the loose until the end of February. Catch one!",
-  "Expedições e museu ganharam uma aba própria, na mala lá em cima.": "Expeditions and the museum have their own tab, in the suitcase at the top."
+  "Expedições e museu ganharam uma aba própria, na mala lá em cima.": "Expeditions and the museum have their own tab, in the suitcase at the top.",
+  "No site, um aviso aparece quando sai uma versão nova.": "On the website, a notice shows up when a new version is out."
  }
 }
