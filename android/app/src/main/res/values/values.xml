@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">They Have Names</string>
+    <color name="soil">#24130c</color>
+    <color name="ketchup">#b8402e</color>
+    <style name="Game" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/soil</item>
+        <item name="android:colorBackground">@color/soil</item>
+    </style>
+</resources>

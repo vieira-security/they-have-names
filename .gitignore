@@ -1,6 +1,14 @@
 node_modules/
 dist/
 dist-moving/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/www/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
 test-results/
 playwright-report/
 .DS_Store

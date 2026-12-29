@@ -1,0 +1,1 @@
+-keepclassmembers class app.theyhavenames.Shell { @android.webkit.JavascriptInterface <methods>; }
