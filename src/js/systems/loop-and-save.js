@@ -19,6 +19,6 @@ function start(){
   lt=Date.now();roda();setInterval(loop,100);if(S.asc)arvore(1);if(escolhe)duasFazendas(veio);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save()})}
 /* para testar no console: batata.S.b=1e9, batata.passa(60), batata.rara(), batata.novaPraga(), batata.novaDecisao(), batata.greve() */
-window.batata={parte,abreMala,volta,EXP,proxima,tempo,cartao,quadroCena,escreve,final,cenaEra,ausente,codigo,limpo,TIPOS,DES,quente:()=>quente,efs,UI,ACH,get frio(){return frio},set frio(v){frio=v},get S(){return S},passa:s=>{for(let i=0;i<s;i++)step(1);draw()},act,vai,cost,pps,clique,alvo,sementes,vis,gu,ERAS,GEN,UPS,DIR,NOS,rara,novaPraga,novaDecisao,greve,responde,cena,build,palco,lavoura,get D(){return D}};
+window.batata={voltar,parte,abreMala,volta,EXP,proxima,tempo,cartao,quadroCena,escreve,final,cenaEra,ausente,codigo,limpo,TIPOS,DES,quente:()=>quente,efs,UI,ACH,get frio(){return frio},set frio(v){frio=v},get S(){return S},passa:s=>{for(let i=0;i<s;i++)step(1);draw()},act,vai,cost,pps,clique,alvo,sementes,vis,gu,ERAS,GEN,UPS,DIR,NOS,rara,novaPraga,novaDecisao,greve,responde,cena,build,palco,lavoura,get D(){return D}};
 start();
 }

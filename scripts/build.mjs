@@ -112,7 +112,8 @@ const beta = text => text
   .replaceAll("'thn-", "'thnbeta-")
   .replace('</title>', ' (beta)</title><meta name="robots" content="noindex">');
 
-export function build({ out = 'dist', isBeta = false } = {}) {
+/** `isAndroid` packs only what the Android app needs: it has no service worker, link previews or web manifest. */
+export function build({ out = 'dist', isBeta = false, isAndroid = false } = {}) {
   const dir = join(root, out), pt = page(), en = translate(pt), f = isBeta ? beta : x => x, write = (p, html) => writeFileSync(join(dir, p), secure(f(html)));
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(join(dir, 'en'), { recursive: true });
@@ -121,10 +122,12 @@ export function build({ out = 'dist', isBeta = false } = {}) {
   write('en/index.html', en);
   for (const [p, html] of Object.entries(legal())) write(p, html);
   writeFileSync(join(dir, 'sw.js'), f(read('public/sw.js')));
+  if (isAndroid) for (const p of ['sw.js', 'previa.png', 'en/preview.png', 'manifest.webmanifest', 'en/manifest.webmanifest']) rmSync(join(dir, p));
   return dir;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const dir = build({ isBeta: process.argv.includes('--beta') });
+  const isAndroid = process.argv.includes('--android');
+  const dir = build({ isBeta: process.argv.includes('--beta'), isAndroid, out: isAndroid ? 'android/app/src/main/assets/www' : 'dist' });
   console.log('built', dir);
 }

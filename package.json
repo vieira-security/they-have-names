@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/build.mjs",
+    "build:android": "node scripts/build.mjs --android",
     "build:beta": "node scripts/build.mjs --beta",
     "test": "vitest run && playwright test",
     "typecheck": "tsc --noEmit",

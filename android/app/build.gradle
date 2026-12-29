@@ -1,0 +1,55 @@
+import groovy.json.JsonSlurper
+
+plugins { id 'com.android.application' }
+
+// One version for everything: package.json. 1.2.3 becomes version code 10203.
+def version = new JsonSlurper().parse(rootProject.file('../package.json')).version
+def (major, minor, patch) = version.tokenize('.')*.toInteger()
+
+// The signing key never goes to the repository: android/key.properties points to it.
+def key = new Properties()
+def keyFile = rootProject.file('key.properties')
+if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
+
+android {
+    namespace 'app.theyhavenames'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.theyhavenames'
+        minSdk 26
+        targetSdk 36
+        versionCode major * 10000 + minor * 100 + patch
+        versionName version
+    }
+    signingConfigs {
+        if (keyFile.exists()) release {
+            storeFile file(key.storeFile)
+            storePassword key.storePassword
+            keyAlias key.keyAlias
+            keyPassword key.keyPassword
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard.pro'
+            if (keyFile.exists()) signingConfig signingConfigs.release
+            else if (System.getenv('CI')) signingConfig signingConfigs.debug // only to test on an emulator
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'androidx.activity:activity:1.11.0'
+    implementation 'androidx.core:core:1.17.0'
+    implementation 'androidx.webkit:webkit:1.14.0'
+}
+
+// The game itself, built from the same source as the site and packed inside the app.
+tasks.register('game', Exec) {
+    workingDir rootProject.file('..')
+    commandLine 'node', 'scripts/build.mjs', '--android'
+}
+preBuild.dependsOn 'game'

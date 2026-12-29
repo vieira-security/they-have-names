@@ -1,0 +1,39 @@
+# Builds the Android app and opens it on an emulator. The signed file for the store is made outside, with the private key.
+name: Android
+on:
+  push:
+    branches: [dev, main]
+    paths: ['android/**', 'src/**', 'public/**', 'scripts/build.mjs', 'package.json', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v5
+        with: { gradle-version: 8.14.3 }
+      - run: npm ci
+      - run: gradle -p android --console=plain assembleRelease lintRelease
+      - name: Let the emulator use the hardware
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot
+          disable-animations: true
+          script: sh android/smoke.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: android-shots, path: shots, if-no-files-found: ignore }
