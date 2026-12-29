@@ -44,5 +44,6 @@
   "systems/music",
   "ui/tapping",
   "systems/arrival",
+  "systems/update-notice",
   "systems/loop-and-save"
 ]
