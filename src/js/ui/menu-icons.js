@@ -22,5 +22,3 @@ const bola=(c,x,y,r,k='#371a12')=>{c.fillStyle=k;for(let j=0;j<24;j++)for(let i=
 for(const x of UPS){const k=x[8]?.k,s=x[8]?.s;
   if(k){const a=ARTE[BA[k[0]]],q=com(poucas,()=>px(10,10,A=>SI[k[1]](A),0));UI[x[0]]=cola(a,c=>{bola(c,18,18,6);c.drawImage(q,14,14,8,8)})}
   if(s)UI[x[0]]=cola(SG[s[0]],c=>{bola(c,16.5,16.5,7.5);bola(c,16.5,16.5,6.6,'#d3c8b6');c.drawImage(SG[s[1]],11,11,12,12)})}}
-/* conquistas que ainda não estão na folha desenhada usam o ícone da melhoria correspondente */
-const ACI={mil:'g1d',g150:'g4g',h200:'g0h',g50t:'g8d',u140:'f1',arv30:'n2',arv60:'n4',sex:'g9i',h250:'g0i',g200b:'g6h',g250:'g5i',vid100:'n3',mil2:'g1g'};

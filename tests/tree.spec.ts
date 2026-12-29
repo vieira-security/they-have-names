@@ -46,3 +46,23 @@ test('every power is reachable and affordable within one good life', async ({ pa
   expect(r.spots).toBe(r.total);
   expect(r.dearest).toBeLessThanOrEqual(60);
 });
+
+test('coming back from the tree is light: nothing left behind and one era scene at a time', async ({ page }) => {
+  await openWithSave(page, lateGame);
+  await page.evaluate(() => { const S = window.batata.S; S.asc = 1; S.res = 1; for (const x of window.batata.NOS) S.tree[x[0]] = 1; window.batata.act('oarv'); });
+  expect(await page.locator('#asc .nd').count()).toBe(60);
+  await page.evaluate(() => window.batata.act('onas'));
+  await expect(page.locator('#asc')).toBeHidden();
+  expect(await page.locator('#asc *').count()).toBe(0);
+
+  // with every power, several eras go by in seconds: they used to cut each other's scene in half
+  const scenes = await page.evaluate(async () => {
+    const seen = new Set<string>(), S = window.batata.S, passa = (window.batata as unknown as { passa(n: number): void }).passa;
+    const look = () => { const h = document.querySelector('#cen.on h2'); if (h) seen.add(h.textContent!); };
+    for (const run of [2e3, 1e5, 3e6]) { S.run = run; passa(1); look(); await new Promise(r => setTimeout(r, 300)); look(); }
+    return [seen.size, S.era];
+  });
+  expect(scenes[0]).toBe(1);
+  expect(scenes[1]).toBeGreaterThanOrEqual(2);
+  await expect(page.locator('#cen')).not.toHaveClass(/on/, { timeout: 6000 });
+});

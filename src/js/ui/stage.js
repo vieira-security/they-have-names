@@ -1,8 +1,10 @@
 /* ---------- PALCO: um canvas só, 60 quadros por segundo ---------- */
 const cv=$('cv'),X=cv.getContext('2d');let L2=2,W=0,H=0,DP=1,P=2,cy=0,fundo=null,chao=0,sq0=0,sv=0,PT=[],TX=[],CH=[],olX=0,olY=0,mostra=-1;
 function pinta(era,w,h,chao){return com(duo(era),()=>px(w,h,A=>{const c=FUN[era](A,chao);for(let y=chao;y<h;y++)for(let x=0;x<w;x++){const t=(y-chao)/(h-chao);A.d(x,y,t<.1?c[0]:t<.45?mix(c[0],c[1],.5):c[1])}A.r(0,chao,w,1,c[2]);for(let i=0;i<w*h/520;i++){const y=chao+3+ha(i)*(h-chao-3);A.r(ha(i+70)*w,y,2+(y-chao)/9,1,i%2?c[2]:c[1])}},0));}
+/* o cenário de cada era é riscado ponto a ponto, e demora: fica guardado enquanto o tamanho da tela não muda */
+const FD=new Map;let FDt='';function fundoDe(e,w,h,c){const t=w+'x'+h+'x'+c;if(t!==FDt){FD.clear();FDt=t}let f=FD.get(e);if(!f)FD.set(e,f=pinta(e,w,h,c));return f}
 let LX=.5;function cena(){eraV=S.era;if(!W)return;const bx=H<310&&W>420;LX=bx?.73:.5;cls($('stage'),'bx0',bx);P=Math.max(1,Math.round(Math.max(2,Math.min(W*.74/66,(H-(bx?8:60))/(bx?84:92)))*DP-.35))/DP;const w=Math.ceil(W/P),h=Math.ceil(H/P);cy=Math.round(bx?h-33:Math.max(h*.56,Math.min(h-30,122/P+48)));$('pot').style.left=LX*100+'%';chao=cy+8;
-  fundo=pinta(eraV,w,h,chao);
+  fundo=fundoDe(eraV,w,h,chao);
   const b=$('pot');b.style.width=64*P+'px';b.style.height=54*P+'px';b.style.top=cy*P+'px'}
 const gi=new Map,giro=(c,a,n=8)=>{const q=((Math.round(a/6.2832*n)%n)+n)%n;if(!q)return c;let m=gi.get(c);if(!m)gi.set(c,m={});return m[q+'/'+n]??=(()=>{const z=Math.max(c.width,c.height),o=document.createElement('canvas');o.width=o.height=z;const x=o.getContext('2d');x.imageSmoothingEnabled=false;x.translate(z/2,z/2);x.rotate(q/n*6.2832);x.drawImage(c,-c.width/2,-c.height/2);return o})()};
 const sn=v=>Math.round(v*DP)/DP;

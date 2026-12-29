@@ -1,5 +1,7 @@
 /* ---------- TELA DA ÁRVORE ---------- */
 let noSel='',longe=0;const icoNo=i=>`<i class="av1" style="--c:${i%10};--l:${Math.floor(i/10)}"></i>`;
+/* esvazia ao fechar: são mais de cem peças, e o celular não precisa carregar isso durante o jogo */
+function fechaArvore(){const e=$('asc');e.className='';e.innerHTML=''}
 function arvore(foco){const e=$('asc'),m0=$('mapa'),sx=m0?.scrollLeft,sy=m0?.scrollTop,U=66,B=52,C=6,L=(C*2+1)*U,z=longe?Math.min(1,Math.min(innerWidth-8,900)/L,(innerHeight-250)/L):1,px=v=>(v+C)*U+U/2,lv=livre();
   const est=x=>S.tree[x[0]]?'fe':aberto(x)?lv>=x[3]?'ok':'qs':'tr0';
   const fio=NOS.flatMap(x=>(x[7].length?x[7]:['']).map(k=>{const p=NO[k]||[,,,,,0,0],a=!k||S.tree[k],b=S.tree[x[0]];return `<path class="${a&&b?'l2':a?'l1':''}" d="M${px(p[5])} ${px(p[6])}L${px(x[5])} ${px(x[6])}"/>`})).sort((a,b)=>a.length-b.length).join('');
