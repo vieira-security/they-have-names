@@ -49,7 +49,7 @@ test('every power is reachable and affordable within one good life', async ({ pa
 
 test('coming back from the tree is light: nothing left behind and one era scene at a time', async ({ page }) => {
   await openWithSave(page, lateGame);
-  await page.evaluate(() => { const S = window.batata.S; S.asc = 1; S.res = 1; for (const x of window.batata.NOS) S.tree[x[0]] = 1; window.batata.act('oarv'); });
+  await page.evaluate(() => { const S = window.batata.S; S.era = 0; S.run = S.b = 0; S.g = S.g.map(() => 0); S.asc = 1; S.res = 1; for (const x of window.batata.NOS) S.tree[x[0]] = 1; window.batata.act('oarv'); });
   expect(await page.locator('#asc .nd').count()).toBe(60);
   await page.evaluate(() => window.batata.act('onas'));
   await expect(page.locator('#asc')).toBeHidden();
