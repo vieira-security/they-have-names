@@ -1,5 +1,5 @@
 /* ---------- ÁRVORE DE SEMENTES ---------- */
-/* [id, nome, descrição, custo, ícone, coluna, linha, vem de (basta um), efeito]. O ícone é a posição em arvore-1.png */
+/* [id, nome, descrição, custo, ícone, coluna, linha, vem de (basta um), efeito]. O ícone é a posição em arvore-2.png */
 const NOS=[
 ['r1','Vizinhança amiga','Toda vida começa com 10 enxadas e 10 vizinhos.',2,0,0,-1,[]],
 ['r2','Herança','Toda vida começa com 5 mil batatas.',6,1,0,-2,['r1']],
@@ -62,3 +62,12 @@ const NOS=[
 ['e4','Guia turístico','Achado usado na lavoura dura o dobro.',24,58,-4,3,['e2']],
 ['e5','Hora extra paga','Fechar as 3 missões do dia dá mais 2 sementes.',28,59,-4,4,['e3','e4']]];
 const NO=Object.fromEntries(NOS.map(x=>[x[0],x])),aberto=x=>!x[7].length||x[7].some(k=>S.tree[k]);
+/* PODERES SUPREMOS: um em cada ponta da árvore, sem limite de nível. Só abrem no fim do jogo: depois de terminar uma vez e com a árvore completa. [id, nome, descrição, preço do primeiro nível, ícone, coluna, linha, vem de] */
+const SUP=[
+['i1','Raiz Infinita','Cada nível dá mais 5% de produção.',150,60,0,7,'p12'],
+['i2','Dedo Supremo','Cada nível deixa o toque 5% mais forte.',100,61,7,0,'c13'],
+['i3','Febre Eterna','Cada nível faz a batata famosa e a infiltrada renderem mais 10%.',100,62,-7,0,'s12'],
+['i4','Colheita sem Fim','Cada nível dá mais 1% de sementes ao replantar.',120,63,0,-7,'r11']];
+/* o que a árvore inteira custa: só essas sementes rendem produção por estarem plantadas, as dos poderes supremos não */
+const ARV=NOS.reduce((a,x)=>a+x[3],0);
+const SU=Object.fromEntries(SUP.map(x=>[x[0],x])),nsu=k=>S.sup[k]||0,supAb=()=>S.fim&&NOS.every(x=>S.tree[x[0]]),cusSu=x=>Core.supremeCost(x[3],nsu(x[0]));

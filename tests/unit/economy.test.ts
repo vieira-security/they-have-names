@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { affordable, costOf, harvestForSeeds, milestoneBonus, moodTarget, offlineSeconds, plantedSeedBonus, seedsFrom } from '../../src/core/economy';
+import { affordable, costOf, harvestForSeeds, milestoneBonus, moodTarget, offlineSeconds, plantedSeedBonus, seedsFrom, supremeCost, supremeLevels } from '../../src/core/economy';
 
 const hoe = (owned = 0, discount = 1) => ({ base: 15, discount, owned });
 
@@ -59,5 +59,25 @@ describe('mood and time away', () => {
     expect(offlineSeconds(3600, 28800)).toBe(3600);
     expect(offlineSeconds(1e9, 28800)).toBe(28800);
     expect(offlineSeconds(-500, 28800)).toBe(0);
+  });
+});
+
+describe('supreme powers', () => {
+  it('always ask for more seeds', () => {
+    for (let n = 0; n < 300; n++) expect(supremeCost(100, n + 1)).toBeGreaterThan(supremeCost(100, n));
+  });
+  it('buying many at once costs the same as one by one, and never more than the seeds left', () => {
+    const { levels, cost } = supremeLevels(100, 7, 5000);
+    let sum = 0;
+    for (let i = 0; i < levels; i++) sum += supremeCost(100, 7 + i);
+    expect(cost).toBe(sum);
+    expect(cost).toBeLessThanOrEqual(5000);
+    expect(cost + supremeCost(100, 7 + levels)).toBeGreaterThan(5000);
+    expect(supremeLevels(100, 0, 99)).toEqual({ levels: 0, cost: 0 });
+  });
+  it('level 50 takes tens of thousands of seeds and level 100 more than a million', () => {
+    const total = (n: number) => Array.from({ length: n }, (_, i) => supremeCost(150, i)).reduce((a, b) => a + b, 0);
+    expect(total(50)).toBeGreaterThan(5e4);
+    expect(total(100)).toBeGreaterThan(1e6);
   });
 });

@@ -5,8 +5,8 @@ function rara(){const k=pick(['our','our','cel','doce']),nm={our:'Batata dourada
     if(k==='our'){const nf=S.des==='dedo',dois=!nf&&tem('s11')&&R()<.2,fb=!nf&&(dois||R()<.35+efs().fc);
       if(fb)febre=10+efs().ro*.2+efs().fd;if(!fb||dois)ouro=(tem('s2')?60:30)+efs().ro;
       if(dois)diz('Dourada dupla','Febre do toque e produção maior ao mesmo tempo. Corra!');else if(fb)diz('Febre do toque',`Cada toque vale ${FEB} vezes mais por ${Math.round(febre)} segundos!`);else diz('Batata dourada',`Produção x${ORO} por ${ouro} segundos!`)}
-    if(k==='cel'){const m=Math.max(50,p*60)*efs().rx;add(m);diz('Batata famosa','Ela fez um publi seu. Rendeu '+f(m)+' batatas.')}
-    if(k==='doce'){const n=Math.max(80,p*75)*efs().rx;add(n);diz('Infiltrada descoberta','Ela confessou e entregou '+f(n)+' batatas.')}
+    if(k==='cel'){const m=Math.max(50,p*60)*efs().rx*(1+.1*nsu('i3'));add(m);diz('Batata famosa','Ela fez um publi seu. Rendeu '+f(m)+' batatas.')}
+    if(k==='doce'){const n=Math.max(80,p*75)*efs().rx*(1+.1*nsu('i3'));add(n);diz('Infiltrada descoberta','Ela confessou e entregou '+f(n)+' batatas.')}
     falou=0;if(tem('s4')&&R()<.3)setTimeout(rara,1500)}}
 function novaPraga(){const k=pick(S.era>=2?['bes','bes','fun','chef']:['bes','fun']),me=u('espanta'),n=k==='chef'?1:Math.ceil((k==='bes'?6:4)/(me?2:1));let vida=k==='chef'?(me?3:6):1;
   const P0=praga={k,n,s:(me?18:12)+efs().pt,t:{bes:'Invasão de besouros!',fun:'Fungo na lavoura!',chef:'Chef francês!'}[k]};

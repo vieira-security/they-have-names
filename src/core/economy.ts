@@ -53,3 +53,15 @@ export function moodTarget(o: { era: number; rights: number; extra?: number }): 
 export function offlineSeconds(away: number, limit: number): number {
   return Math.max(0, Math.min(away, limit));
 }
+
+const SUPREME_GROWTH = 1.07;
+
+/** Seeds that the next level of a supreme power asks for. These powers never end, so the price never stops rising. */
+export const supremeCost = (base: number, level: number): number => Math.round(base * SUPREME_GROWTH ** level);
+
+/** How many levels fit in the seeds left, and what they cost together. */
+export function supremeLevels(base: number, level: number, seeds: number): { levels: number; cost: number } {
+  let levels = 0, cost = 0;
+  for (let next = supremeCost(base, level); cost + next <= seeds && levels < 1000; next = supremeCost(base, level + levels)) { cost += next; levels++; }
+  return { levels, cost };
+}

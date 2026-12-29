@@ -1,5 +1,6 @@
 {
  "trechos": {
+  "Só abre no fim do jogo: termine uma vez e complete a árvore. Você tem ${Object.keys(S.tree).length} de ${NOS.length} poderes.": "Opens at the end of the game: finish it once and complete the tree. You have ${Object.keys(S.tree).length} of ${NOS.length} powers.",
   "<html lang=\"pt-BR\">": "<html lang=\"en\">",
   "Clique até ela pedir direitos trabalhistas. Um clicker de batata em pixel art, de graça no navegador.": "Click until it asks for labor rights. A pixel art potato idle game, free in your browser.",
   "content=\"pt_BR\"": "content=\"en_US\"",
@@ -239,7 +240,13 @@
   "${S.asc?'Nascer de novo':'Voltar para a fazenda'}": "${S.asc?'Be born again':'Back to the farm'}",
   "<a href=\"privacidade.html\" target=\"_blank\" rel=\"noopener\">Privacidade</a>": "<a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy</a>",
   "<a href=\"termos.html\" target=\"_blank\" rel=\"noopener\">Termos de uso</a>": "<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Terms of use</a>",
-  "const U=['',' mil',' mi',' bi',' tri',' qua',' qui',' sex',' set',' oct',' non',' dec',' und',' duo'];": "const U=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc','Ud','Dd'];"
+  "const U=['',' mil',' mi',' bi',' tri',' qua',' qui',' sex',' set',' oct',' non',' dec',' und',' duo'];": "const U=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc','Ud','Dd'];",
+  "<small>nível ${n}</small>": "<small>level ${n}</small>",
+  "`Hoje: ${hoje}.`": "`Now: ${hoje}.`",
+  "`Subir 1 nível: ${F(c)}`:`Custa ${F(c)} sementes`": "`Raise 1 level: ${F(c)}`:`Costs ${F(c)} seeds`",
+  "Subir ${q.levels}: ${F(q.cost)}": "Raise ${q.levels}: ${F(q.cost)}",
+  "O próximo nível custa ${F(c)} sementes. Os poderes são escolhidos quando você replanta.": "The next level costs ${F(c)} seeds. You choose powers when you replant.",
+  " níveis supremos`": " supreme levels`"
  },
  "falas": {
   "Quintal": "Backyard",
@@ -1251,6 +1258,27 @@
   "Tenha 200 unidades de 5 geradores": "Own 200 units of 5 generators",
   "Tenha 250 unidades de 2 geradores": "Own 250 units of 2 generators",
   "Duas mil bocas": "Two Thousand Mouths",
-  "Tenha 2.000 unidades, somando todos os geradores": "Own 2,000 units, all generators added up"
+  "Tenha 2.000 unidades, somando todos os geradores": "Own 2,000 units, all generators added up",
+  "Raiz Infinita": "Infinite Root",
+  "Dedo Supremo": "Supreme Finger",
+  "Febre Eterna": "Eternal Fever",
+  "Colheita sem Fim": "Endless Harvest",
+  "Cada nível dá mais 5% de produção.": "Each level gives 5% more production.",
+  "Cada nível deixa o toque 5% mais forte.": "Each level makes taps 5% stronger.",
+  "Cada nível faz a batata famosa e a infiltrada renderem mais 10%.": "Each level makes the famous potato and the infiltrator pay 10% more.",
+  "Cada nível dá mais 1% de sementes ao replantar.": "Each level gives 1% more seeds when you replant.",
+  "Acima da copa": "Above the Treetop",
+  "Consiga o primeiro nível de um poder supremo": "Get the first level of a supreme power",
+  "Raiz forte": "Strong Root",
+  "Leve um poder supremo ao nível 10": "Take a supreme power to level 10",
+  "Monumento à batata": "Potato Monument",
+  "Leve um poder supremo ao nível 50": "Take a supreme power to level 50",
+  "Astro-rei": "The Potato Sun",
+  "Leve um poder supremo ao nível 100": "Take a supreme power to level 100",
+  "% de produção": "% production",
+  "% por toque": "% per tap",
+  "% nas raras": "% from rares",
+  "% de sementes": "% seeds",
+  "Não tem limite.": "There is no limit."
  }
 }
