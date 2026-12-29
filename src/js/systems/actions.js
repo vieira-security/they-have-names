@@ -9,7 +9,7 @@ function act(k){
   else if(k==='d'){const d=DIR[S.d],c=dirC();if(S.b<c)ok=0;else{S.b-=c;S.d++;feliz(15);manchete('Batatas conquistam: '+d[0].toLowerCase()+'. Festa vai até o amanhecer.')}}
   else if(o==='e'){if(!parte(i))ok=0;else sm='melhora'}
   else if(o==='q')qtd=+r;else if(o==='L')lj=+r;else if(o==='s'){const x=UPS.find(x=>x[0]===r);if(!cel()&&(sel===r||matchMedia('(hover:hover)').matches)&&vis(x)&&S.b>=x[3]){act('u'+r);return}sel=r}else if(o==='p'){if(!temTipo(i))ok=0;else if(S.tp!==i){S.tp=i;S.tb=started?180:0}}
-  else if(o==='g'){const i=+r,n=qn(i),c=cost(i,n);if(S.b<c||teto(i)<1)ok=0;else{const m=mil(S.g[i]);if(cont[i]<0)cont[i]=Math.min(20,S.g[i]);S.b-=c;S.g[i]+=n;S.cp+=n;sm='compra';if(mil(S.g[i])>m){diz(GEN[i][0]+' em dobro',`Você tem ${S.g[i]}. Cada unidade rende o dobro.`);sm='ach'}}}
+  else if(o==='g'){const i=+r,n=qn(i),c=cost(i,n);if(S.b<c||teto(i)<1)ok=0;else{const m=mil(S.g[i]);if(cont[i]<0)cont[i]=Math.min(LOTA,S.g[i]);S.b-=c;S.g[i]+=n;S.cp+=n;sm='compra';if(mil(S.g[i])>m){diz(GEN[i][0]+' em dobro',`Você tem ${S.g[i]}. Cada unidade rende o dobro.`);sm='ach'}}}
   else if(o==='B'){let c=0;for(const x of UPS.filter(x=>!S.u[x[0]]&&vis(x)).sort((a,b)=>a[3]-b[3])){if(S.b<x[3])break;S.b-=x[3];S.u[x[0]]=1;S.up++;S.uv++;c++}if(c){sm='melhora';diz('Compras feitas',c>1?c+' melhorias de uma vez.':'Uma melhoria nova.')}else ok=0}
   else if(o==='u'){const x=UPS.find(x=>x[0]===r);if(!x||S.u[r]||!vis(x)||S.b<x[3])ok=0;else{S.b-=x[3];S.u[r]=1;S.up++;S.uv++;sm='melhora';diz(x[1],x[7]||x[2])}}
   else if(o==='t'){const x=NO[r];if(!S.asc||!x||S.tree[r]||!aberto(x)||livre()<x[3])ok=0;else{S.gas+=x[3];S.tree[r]=1;sm='era'}if(ok){toca(sm);arvore();save()}return}
