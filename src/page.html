@@ -30,7 +30,7 @@
 <script>/* quem chega sem português no aparelho vai para a versão em inglês; a escolha feita nas opções vale mais */
 try{const i=localStorage.getItem('batata-idioma');if(/^#fazenda=/.test(location.hash)){if(!i)localStorage.setItem('batata-idioma','pt')}else if(i==='en'||!i&&!localStorage.getItem('batata-clicker')&&!/^pt/i.test(navigator.language)){localStorage.setItem('batata-idioma','en');location.replace('en/')}}catch{}</script>
 <style>{{style:01-font}}</style>
-<style>{{style:02-base}}</style></head><body><div id="app">
+<style>{{style:02-base}}</style></head><body><div id="app" data-raiz="">
 
 <style>{{style:03-header}}</style>
 <div id="news"><b>Plantão</b><span id="tick"></span></div>

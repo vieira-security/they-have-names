@@ -60,7 +60,10 @@ export function translate(html) {
     ['href="icone-192.png"', 'href="../icone-192.png"'],
     ['href="fonte.woff2"', 'href="../fonte.woff2"'],
     ['url(fonte.woff2)', 'url(../fonte.woff2)'],
-    ['url(conquistas-4.png)', 'url(../conquistas-4.png)'],
+    ['url(conquistas-5.png)', 'url(../conquistas-5.png)'],
+    ['url(carnaval-1.png)', 'url(../carnaval-1.png)'],
+    ['url(carnaval-2.png)', 'url(../carnaval-2.png)'],
+    ['data-raiz=""', 'data-raiz="../"'],
     ['url(arvore-2.png)', 'url(../arvore-2.png)'],
     ['url(ouro-1.png)', 'url(../ouro-1.png)'],
   ]) s = swap(s, a, b);
