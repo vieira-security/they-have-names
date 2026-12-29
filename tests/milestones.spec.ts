@@ -28,5 +28,5 @@ test('ids never repeat and the supreme achievement asks for all the others', asy
     const missingOne = plat[3](); B.S.a.vid100 = 1;
     return { ups: ups.length - new Set(ups).size, ach: ach.length - new Set(ach).size, missingOne, all: plat[3](), progress: plat[5]!(), order: ach.indexOf('plat') };
   });
-  expect(r).toEqual({ ups: 0, ach: 0, missingOne: false, all: true, progress: [84, 84], order: 67 });
+  expect(r).toEqual({ ups: 0, ach: 0, missingOne: false, all: true, progress: [87, 87], order: 67 });
 });

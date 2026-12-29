@@ -65,3 +65,12 @@ export function supremeLevels(base: number, level: number, seeds: number): { lev
   for (let next = supremeCost(base, level); cost + next <= seeds && levels < 1000; next = supremeCost(base, level + levels)) { cost += next; levels++; }
   return { levels, cost };
 }
+
+/** Seconds a solid gold potato takes to ripen. It counts real time, so it grows while the game is closed. */
+export const GOLD_GROWS = 24 * 3600;
+
+/** 0 sprouting, 1 growing, 2 ripe. */
+export const goldStage = (seconds: number): 0 | 1 | 2 => seconds >= GOLD_GROWS ? 2 : seconds >= GOLD_GROWS / 2 ? 1 : 0;
+
+/** Solid gold potatoes that the next generator level asks for: 1, then 2, then 3... */
+export const goldCost = (level: number): number => level + 1;

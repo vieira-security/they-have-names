@@ -49,7 +49,7 @@ function draw(){
   {const n=sementes(),a=paraSem(n),z=paraSem(n+1);set('nmq',S.rv.sem&&n?''+n:'');set('sq',''+(n+livre()));if($('sb'))$('sb').style.width=Math.max(0,Math.min(100,(S.run-a)/(z-a)*100))+'%';set('sp','Próxima semente: faltam '+f(Math.max(0,z-S.run))+' batatas.')}
   set('e0',F(S.all));set('e1',F(S.clk));
   if(e>=3&&$('hb')){$('hb').style.width=S.hap+'%';$('hb').style.background=S.hap<35?'var(--ket)':'var(--must)';const t=alvo();set('ht',`${Math.round(S.hap)}%, indo para ${Math.round(t)}%. `+(t<25?'Abaixo de 25% elas entram em greve.':'Batata feliz produz mais.'));if($('neg')){set('neg','Ceder por '+f(negCusto())+' batatas');$('neg').disabled=S.b<negCusto()}if(S.d<6)cls(document.querySelector('#mid [data-k=d]'),'off',S.b<dirC())}
-  mostraMeta();set('nmi',e>4||S.ex?'Equipe':'Humor');
+  canteiro();mostraMeta();set('nmi',e>4||S.ex?'Equipe':'Humor');
   if(S.ex&&$('exb')){const x=EXP[S.ex.d],k=Math.max(0,1-falta()/dur(x));$('exb').style.width=k*100+'%';set('ext','Voltam em '+tempo(falta())+'.');set('exd',DIARIO[Math.max(0,Math.min(5,Math.floor(k*6)))])}
   tutor()}
 
