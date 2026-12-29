@@ -12,10 +12,10 @@ A pixel art idle clicker. You tap a potato, hire more potatoes, and at some poin
 
 ## What is inside
 
-- 14 generators, 169 upgrades, 8 eras and an ending
+- 14 generators, 197 upgrades, 8 eras and an ending
 - A seed tree with 60 permanent powers, picked every time you start over
 - Strikes, unions, a president, pests and a French chef
-- 68 achievements, some of them unreasonable
+- 81 achievements, some of them unreasonable
 - English and Portuguese, installable as an app, progress kept in the browser with a backup code
 
 ## How it is built
