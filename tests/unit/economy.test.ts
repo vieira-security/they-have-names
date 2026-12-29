@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { affordable, costOf, harvestForSeeds, milestoneBonus, moodTarget, offlineSeconds, plantedSeedBonus, seedsFrom, supremeCost, supremeLevels } from '../../src/core/economy';
+import { affordable, costOf, harvestForSeeds, milestoneBonus, moodTarget, offlineSeconds, plantedSeedBonus, seedsFrom, supremeCost, supremeLevels, goldCost, goldStage, GOLD_GROWS } from '../../src/core/economy';
 
 const hoe = (owned = 0, discount = 1) => ({ base: 15, discount, owned });
 
@@ -79,5 +79,13 @@ describe('supreme powers', () => {
     const total = (n: number) => Array.from({ length: n }, (_, i) => supremeCost(150, i)).reduce((a, b) => a + b, 0);
     expect(total(50)).toBeGreaterThan(5e4);
     expect(total(100)).toBeGreaterThan(1e6);
+  });
+});
+
+describe('solid gold potato', () => {
+  it('sprouts, grows and ripens in one day', () => expect([0, 11.9, 12, 23.9, 24, 500].map(h => goldStage(h * 3600))).toEqual([0, 0, 1, 1, 2, 2]));
+  it('takes 55 days to bring one generator to level 10', () => {
+    const potatoes = Array.from({ length: 10 }, (_, i) => goldCost(i)).reduce((a, b) => a + b, 0);
+    expect(potatoes * GOLD_GROWS / 86400).toBe(55);
   });
 });

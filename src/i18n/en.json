@@ -246,7 +246,13 @@
   "`Subir 1 nível: ${F(c)}`:`Custa ${F(c)} sementes`": "`Raise 1 level: ${F(c)}`:`Costs ${F(c)} seeds`",
   "Subir ${q.levels}: ${F(q.cost)}": "Raise ${q.levels}: ${F(q.cost)}",
   "O próximo nível custa ${F(c)} sementes. Os poderes são escolhidos quando você replanta.": "The next level costs ${F(c)} seeds. You choose powers when you replant.",
-  " níveis supremos`": " supreme levels`"
+  " níveis supremos`": " supreme levels`",
+  "aria-label=\"Batata de ouro\"": "aria-label=\"Solid gold potato\"",
+  "<h2>Batata de ouro</h2>": "<h2>Solid Gold Potato</h2>",
+  "${n?'Crescendo':'Brotando'}. Fica pronta em ${tempo(faltaO())}, mesmo com o jogo fechado.": "${n?'Growing':'Sprouting'}. Ready in ${tempo(faltaO())}, even with the game closed.",
+  "data-z=\"c\">Colher<": "data-z=\"c\">Harvest<",
+  "Você tem <b id=\"orq\">${S.oq}</b>. Use para subir o nível de um gerador: cada nível dá mais 1% de produção a ele, para sempre.": "You have <b id=\"orq\">${S.oq}</b>. Use them to level up a generator: each level gives it 1% more production, forever.",
+  "`Nível ${nol(i)}, +${nol(i)}%`": "`Level ${nol(i)}, +${nol(i)}%`"
  },
  "falas": {
   "Quintal": "Backyard",
@@ -1265,7 +1271,7 @@
   "Colheita sem Fim": "Endless Harvest",
   "Cada nível dá mais 5% de produção.": "Each level gives 5% more production.",
   "Cada nível deixa o toque 5% mais forte.": "Each level makes taps 5% stronger.",
-  "Cada nível faz a batata famosa e a infiltrada renderem mais 10%.": "Each level makes the famous potato and the infiltrator pay 10% more.",
+  "Cada nível faz a batata famosa e a infiltrada renderem mais 10%.": "Each level makes celebrity and undercover potatoes pay 10% more.",
   "Cada nível dá mais 1% de sementes ao replantar.": "Each level gives 1% more seeds when you replant.",
   "Acima da copa": "Above the Treetop",
   "Consiga o primeiro nível de um poder supremo": "Get the first level of a supreme power",
@@ -1279,6 +1285,19 @@
   "% por toque": "% per tap",
   "% nas raras": "% from rares",
   "% de sementes": "% seeds",
-  "Não tem limite.": "There is no limit."
+  "Não tem limite.": "There is no limit.",
+  "Batata de ouro madura": "Solid Gold Potato Is Ripe",
+  "Ela esperou um dia por você. Toque nela para colher.": "She waited a whole day for you. Tap her to harvest.",
+  "Sem nível": "No level yet",
+  "Pepita": "Nugget",
+  "Colha uma batata de ouro": "Harvest a solid gold potato",
+  "Semana de ouro": "Golden Week",
+  "Colha 7 batatas de ouro": "Harvest 7 solid gold potatoes",
+  "Gerador folheado": "Gold-Plated Generator",
+  "Leve um gerador ao nível 10 com batatas de ouro": "Take a generator to level 10 with solid gold potatoes",
+  "Batata de ouro": "Solid Gold Potato",
+  "Uma batata diferente brotou no canto. Ela leva um dia inteiro para crescer.": "A different potato sprouted in the corner. She takes a whole day to grow.",
+  "Madura e brilhando.": "Ripe and shining.",
+  "Voltar": "Back"
  }
 }
