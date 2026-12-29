@@ -47,3 +47,22 @@ test('a strike cuts production, and giving in ends it', async ({ page }) => {
   await page.locator('#dec [data-o="0"]').click();
   expect(await page.evaluate(() => window.batata.S.gre)).toBe(0);
 });
+
+test('the buy button stays still while the player looks through the upgrades', async ({ page, isMobile }) => {
+  await openWithSave(page, lateGame);
+  if (isMobile) await page.locator('#nav [data-t=loja]').click();
+  if (isMobile) await page.locator('#loja [data-k=L1]').click();
+  const icons = page.locator('#ups button:not(.lk)'), buy = page.locator('#inf .b');
+  // measured from the panel's own top, because the test itself may scroll the shop
+  const place = async () => Math.round((await buy.boundingBox())!.y - (await page.locator(isMobile ? '#inf' : '#ups').boundingBox())!.y);
+  const places = new Set<number>(), total = Math.min(8, await icons.count());
+  expect(total).toBeGreaterThan(2);
+  for (let i = 0; i < total; i++) {
+    await icons.nth(i).click(); // the mouse goes to the icon...
+    places.add(await place());
+    if (!isMobile) await buy.hover(); // ...and then to the button, which used to run away
+    await page.waitForTimeout(250);
+    places.add(await place());
+  }
+  expect(Math.max(...places) - Math.min(...places)).toBeLessThan(4); // the press effect alone moves it a little
+});

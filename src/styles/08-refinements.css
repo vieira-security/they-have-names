@@ -17,7 +17,7 @@
 @media(min-width:760px){#app{padding:7px;gap:8px}#nb{font-size:clamp(38px,4.2vw,60px)}#nome{font-size:23px}#hud{inset:14px 8px auto}#hud p{font-size:21px}
 .vz{height:100%;display:grid;place-items:center;padding:0 16%;font-size:21px}
 #loja .i{grid-template-columns:52px minmax(0,1fr) auto}#loja .i .tem{display:none}.i .nq{font-size:42px;line-height:1;opacity:.5;padding-right:4px}.i h3{font-size:24px;line-height:1.05}
-#ups{max-height:145px;overflow-y:auto;transition:max-height .2s;padding:4px 8px 8px}#ups:hover{max-height:290px}#ups button{height:60px}#inf{min-height:0;margin-bottom:4px;grid-template-columns:minmax(0,1fr)}#loja .sub{padding:8px 14px 2px;font-size:21px;color:var(--dim)}}
+#ups{max-height:206px;overflow-y:auto;padding:4px 8px 8px}#ups button{height:60px}#inf{margin-bottom:4px;grid-template-columns:minmax(0,1fr)}#loja .sub{padding:8px 14px 2px;font-size:21px;color:var(--dim)}}
 @media(max-width:759px){.i .nq{display:none}}@media(min-width:760px) and (max-width:1350px){#en i{display:none}}@media(min-width:760px) and (max-width:1150px){#et{display:none}#mn button{width:40px}#bar{gap:8px;padding-left:12px}.i h3{font-size:21px}.i .nq{font-size:32px}}@media(min-width:760px){#loja>h2:first-of-type{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px}#loja>h2 small{font-size:18px;color:var(--dim)}#tudo{min-height:38px;margin-bottom:4px}#inf{padding:9px 12px}}
 #nmq{position:absolute;left:50%;top:0;margin-left:9px;min-width:20px;padding:0 5px;border-radius:99px;background:#7a9440;color:#fff;font-size:16px;line-height:20px}#nmq:empty{display:none}
 #asc{display:none;position:fixed;inset:0;z-index:12;background:#1c100a;grid-template-rows:auto minmax(0,1fr) auto;color:var(--ink)}#asc.on{display:grid}
@@ -34,3 +34,6 @@
 .ac{display:block;width:48px;height:48px;background:url(conquistas-1.png) 0 0/480px 336px;image-rendering:pixelated}.cq{grid-template-columns:52px minmax(0,1fr) auto}.cq>.ac,.cq>.px{grid-column:1;grid-row:1/span 3;align-self:center}.cq>.px{width:36px;margin:6px;opacity:.6}.cq>p,.cq>.g{grid-column:2/-1}.cq.off .ac{filter:brightness(0) opacity(.5)}.av small{display:block;font-size:17px;color:var(--dim)}.av b{display:block;font-size:23px;line-height:1.05}.av i:last-child{font-style:normal;font-size:26px;color:var(--dim);text-align:center}.av.some{opacity:0;transform:translateY(12px);transition:.25s}
 @keyframes avs{from{opacity:0;transform:translateY(24px)}70%{transform:translateY(-4px)}}
 #fol p a{color:#ffd36b;display:inline-block;padding:12px 4px}
+/* a caixa de compra tem altura fixa e o botão fica colado embaixo: ele não pode fugir do dedo nem do mouse quando a melhoria muda */
+#inf{display:flex;flex-direction:column;min-height:202px}#inf .b{margin-top:auto}
+@media(min-width:380px) and (max-width:759px){#inf{min-height:180px}}@media(min-width:760px) and (max-width:1150px){#inf{min-height:220px}}@media(min-width:1500px){#inf{min-height:176px}}
