@@ -1,6 +1,6 @@
 /* They Have Names sem internet: a página vem da rede quando dá, e do cache quando não dá */
-const CACHE = 'thn-v6';
-const ARQ = ['./', 'en/', 'fonte.woff2', 'conquistas-4.png', 'arvore-2.png', 'ouro-1.png', 'icone.png', 'icone-192.png', 'icone-512.png', 'manifest.webmanifest', 'en/manifest.webmanifest'];
+const CACHE = 'thn-v7';
+const ARQ = ['./', 'en/', 'fonte.woff2', 'conquistas-5.png', 'arvore-2.png', 'ouro-1.png', 'carnaval-1.png', 'carnaval-2.png', 'icone.png', 'icone-192.png', 'icone-512.png', 'manifest.webmanifest', 'en/manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQ)).then(() => self.skipWaiting()));
 });

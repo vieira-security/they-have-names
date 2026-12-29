@@ -1,6 +1,6 @@
 /* ---------- ESTADO ---------- */
-const novo=()=>({v:1,mg:3,b:0,run:0,all:0,era:0,g:GEN.map(()=>0),u:{},d:0,hap:70,gre:0,greves:0,ig:0,clk:0,raras:0,chefs:0,prg:0,cp:0,up:0,dc:0,mr:0,md:0,res:0,sem:0,gas:0,tree:{},sup:{},op:0,oq:0,oc:0,ol:{},bf:[],mi:null,rv:{},tut:0,a:{},fim:0,qt:0,crt:0,c3:0,nt:0,sus:0,ex:null,mu:{},nd:0,ud:'',zt:0,zv:0,dt:0,cv:0,gv:0,uv:0,des:'',dv:{},tb:0,asc:0,nome:pick(NOMES),tp:0,snd:1,mus:1,tq:1,t:0,last:Date.now()});
-const FICA=['res','sem','gas','tree','sup','op','oq','oc','ol','all','ig','clk','raras','chefs','prg','cp','up','dc','mr','md','mi','rv','greves','a','fim','nome','snd','mus','tq','tut','tp','tb','qt','dv','crt','c3','nt','sus','ex','mu','nd','ud','zt','dt'];
+const novo=()=>({v:1,mg:3,b:0,run:0,all:0,era:0,g:GEN.map(()=>0),u:{},d:0,hap:70,gre:0,greves:0,ig:0,clk:0,raras:0,chefs:0,prg:0,cp:0,up:0,dc:0,mr:0,md:0,res:0,sem:0,gas:0,tree:{},sup:{},op:0,oq:0,oc:0,ol:{},cn:{},cf:0,ce:0,ca:0,cz:0,vn:NOVI[0][0],bf:[],mi:null,rv:{},tut:0,a:{},fim:0,qt:0,crt:0,c3:0,nt:0,sus:0,ex:null,mu:{},nd:0,ud:'',zt:0,zv:0,dt:0,cv:0,gv:0,uv:0,des:'',dv:{},tb:0,asc:0,nome:pick(NOMES),tp:0,snd:1,mus:1,tq:1,t:0,last:Date.now()});
+const FICA=['res','sem','gas','tree','sup','op','oq','oc','ol','cn','cf','ce','ca','cz','vn','all','ig','clk','raras','chefs','prg','cp','up','dc','mr','md','mi','rv','greves','a','fim','nome','snd','mus','tq','tut','tp','tb','qt','dv','crt','c3','nt','sus','ex','mu','nd','ud','zt','dt'];
 let S=novo(),aba='',fl='alb',lj=0,qtd=1,sel='',ouro=0,febre=0,praga=null,proxR=45,proxP=80,proxD=70,combo=0,quente=0,ultT=0,frio=0,ocioso=0,c3s=0,eraV=0;
 const tem=k=>S.tree[k]?1:0,bon=i=>S.tp===i&&S.tb<=0?1:0,desc=()=>(tem('r4')?.9:1)*(tem('r10')?.95:1)*(bon(3)?.9:1);
 const preco=i=>({base:GEN[i][2],discount:desc(),owned:S.g[i]}),cost=(i,n=1)=>Core.costOf(preco(i),n);
@@ -15,7 +15,7 @@ const recado=()=>{if(pesou)diz('Universo maior','O jogo ficou bem mais longo: tu
 const bsem=n=>Core.plantedSeedBonus(Math.min(n,ARV));
 const semp=()=>(1+bsem(S.gas)*.01)*(1+achB()+efs().fa*Object.keys(S.a).length)*(1+Object.keys(S.mu).length*(.02+.01*tem('p10')));
 const acordo=()=>tem('c2')?.5:1;
-const base=()=>efs().pr*(1+.05*nsu('i1'))*(bon(2)?1.2:1)*(u('frit')?1.25:1)*(tem('c4')?1.15:1)*(u('primo')?1.1:1)*(u('adubo')?1.5:1)*(u('mist')?2:1)*(u('pure')?2:1)*(u('amido')?3:1)*(tem('p1')?1.15:1)*(tem('p4')?1.2:1)*semp();
+const base=()=>bFan()*efs().pr*(1+.05*nsu('i1'))*(bon(2)?1.2:1)*(u('frit')?1.25:1)*(tem('c4')?1.15:1)*(u('primo')?1.1:1)*(u('adubo')?1.5:1)*(u('mist')?2:1)*(u('pure')?2:1)*(u('amido')?3:1)*(tem('p1')?1.15:1)*(tem('p4')?1.2:1)*semp();
 const pg=()=>tem('p7')?25:50; /* quanto a greve tira, em % */
 const humor=()=>S.era<3?1:.7+S.hap/100*(.6+efs().hb);
 const cada=i=>GEN[i][3]*S.g[i]*mil(S.g[i])*gu(i)*(1+.01*(S.ol[i]||0))*(efs()['G'+i]||1)*parc(i)*base();

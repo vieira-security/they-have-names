@@ -1,5 +1,5 @@
 /* ---------- RARAS E PRAGAS ---------- */
-function rara(){const k=pick(['our','our','cel','doce']),nm={our:'Batata dourada',cel:'Batata famosa',doce:'Batata-doce infiltrada'}[k],id=S.res,b=document.createElement('button');b.className='tr';b.style.top=22+R()*34+'%';b.setAttribute('aria-label',nm);b.innerHTML=EV[k];$('voo').append(b);toca('rara');
+function rara(){const k=carnaval()&&S.rv.era&&R()<.3?'fol':pick(['our','our','cel','doce']),nm={our:'Batata dourada',cel:'Batata famosa',doce:'Batata-doce infiltrada',fol:'Batata foliã'}[k],id=S.res,b=document.createElement('button');b.className='tr';b.style.top=22+R()*34+'%';b.setAttribute('aria-label',nm);b.innerHTML=EV[k];$('voo').append(b);toca('rara');
   if(calm)b.style.left='40%';const t=setTimeout(()=>b.remove(),(10+efs().rt)*1000);b.style.setProperty('--tr',10+efs().rt+'s');
   b.onpointerdown=b.onclick=()=>{if(!b.isConnected)return;b.remove();clearTimeout(t);if(id!==S.res)return;S.raras++;toca('ach');const p=Math.max(pps(),1);
     if(k==='our'){const nf=S.des==='dedo',dois=!nf&&tem('s11')&&R()<.2,fb=!nf&&(dois||R()<.35+efs().fc);
@@ -7,6 +7,7 @@ function rara(){const k=pick(['our','our','cel','doce']),nm={our:'Batata dourada
       if(dois)diz('Dourada dupla','Febre do toque e produção maior ao mesmo tempo. Corra!');else if(fb)diz('Febre do toque',`Cada toque vale ${FEB} vezes mais por ${Math.round(febre)} segundos!`);else diz('Batata dourada',`Produção x${ORO} por ${ouro} segundos!`)}
     if(k==='cel'){const m=Math.max(50,p*60)*efs().rx*(1+.1*nsu('i3'));add(m);diz('Batata famosa','Ela fez um publi seu. Rendeu '+f(m)+' batatas.')}
     if(k==='doce'){const n=Math.max(80,p*75)*efs().rx*(1+.1*nsu('i3'));add(n);diz('Infiltrada descoberta','Ela confessou e entregou '+f(n)+' batatas.')}
+    if(k==='fol')pegaFolia(p);
     falou=0;if(tem('s4')&&R()<.3)setTimeout(rara,1500)}}
 function novaPraga(){const k=pick(S.era>=2?['bes','bes','fun','chef']:['bes','fun']),me=u('espanta'),n=k==='chef'?1:Math.ceil((k==='bes'?6:4)/(me?2:1));let vida=k==='chef'?(me?3:6):1;
   const P0=praga={k,n,s:(me?18:12)+efs().pt,t:{bes:'Invasão de besouros!',fun:'Fungo na lavoura!',chef:'Chef francês!'}[k]};
