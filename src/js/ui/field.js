@@ -45,6 +45,7 @@ function lavoura(t){if(peso>160&&(pula=!pula))return;peso=0;const anda=Math.min(
       if(i===5&&m&&k%3===0){const u=(m*.5+ha(k))%1;x.globalAlpha=1-u;x.fillStyle='#fff3a0';x.fillRect(ux+10+Math.sin(u*9)*2,uy-u*12,2,4);x.fillRect(ux+10+Math.sin(u*9)*2,uy-u*12,4,1);x.globalAlpha=1}}
   }}
 let q0=0;function quadro(ms){requestAnimationFrame(quadro);const t=ms/1000,d=Math.min(.05,t-q0);q0=t;if(!started)return;
+  if($('asc').className)return;/* a árvore cobre a tela toda: não gasta bateria com o que ninguém vê */
   palco(t,d);lavoura(t);
   mostra=mostra<0||Math.abs(S.b-mostra)<1?S.b:mostra+(S.b-mostra)*Math.min(1,d*11);set('nb',F(mostra))}
 const med=()=>{DP=devicePixelRatio||1;L2=Math.round(2*DP)/DP;for(const[n,v]of[['--u',2],['--u1',1.55],['--u3',3]])document.documentElement.style.setProperty(n,Math.max(1,Math.round(v*DP))/DP*24+'px');W=$('stage').clientWidth;H=$('stage').clientHeight;cv.width=Math.round(W*DP);cv.height=Math.round(H*DP);cena()};

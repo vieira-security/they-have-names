@@ -60,7 +60,7 @@ export function translate(html) {
     ['href="icone-192.png"', 'href="../icone-192.png"'],
     ['href="fonte.woff2"', 'href="../fonte.woff2"'],
     ['url(fonte.woff2)', 'url(../fonte.woff2)'],
-    ['url(conquistas-1.png)', 'url(../conquistas-1.png)'],
+    ['url(conquistas-2.png)', 'url(../conquistas-2.png)'],
     ['url(arvore-1.png)', 'url(../arvore-1.png)'],
   ]) s = swap(s, a, b);
   // any Portuguese left outside comments?

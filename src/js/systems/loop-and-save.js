@@ -16,7 +16,7 @@ function start(){
   const escolhe=veio&&o?.all>0;if(veio&&!escolhe){recebe(veio);o=JSON.parse(JSON.stringify(veio))}
   if(o?.v===1){S=Object.assign(novo(),{mg:0},o);while(S.g.length<GEN.length)S.g.push(0);if(S.m)S.b+=S.m;delete S.m;delete S.rs;for(const k of['dem','fm','pure','vd','auto'])delete S[k];if(S.era<3)delete S.rv.mid;if(S.mi?.k.includes('vd'))S.mi=null;migra(S);if(!temTipo(S.tp))S.tp=0;if(o.uv==null){S.uv=S.gv=1;S.cv=1e6}/* vida começada antes destas conquistas não conta para as de vida limpa */if(S.all>2000){S.tut=9;S.rv={loja:1,lav:1,mel:1,...S.rv}}}
   if(!S.mus)S.snd=0;menu();cena();build();started=1;recado();missoes();if(o?.v)ausente((Date.now()-S.last)/1000);
-  lt=Date.now();roda();setInterval(loop,100);if(S.asc)arvore(1);if(escolhe)duasFazendas(veio);
+  lt=Date.now();roda();setInterval(loop,100);if(S.asc)arvore(1);prepara();if(escolhe)duasFazendas(veio);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save()})}
 /* para testar no console: batata.S.b=1e9, batata.passa(60), batata.rara(), batata.novaPraga(), batata.novaDecisao(), batata.greve() */
 window.batata={voltar,parte,abreMala,volta,EXP,proxima,tempo,cartao,quadroCena,escreve,final,cenaEra,ausente,codigo,limpo,TIPOS,DES,quente:()=>quente,efs,UI,ACH,get frio(){return frio},set frio(v){frio=v},get S(){return S},passa:s=>{for(let i=0;i<s;i++)step(1);draw()},act,vai,cost,pps,clique,alvo,sementes,vis,gu,ERAS,GEN,UPS,DIR,NOS,rara,novaPraga,novaDecisao,greve,responde,cena,build,palco,lavoura,get D(){return D}};
