@@ -37,3 +37,4 @@
 /* a caixa de compra tem altura fixa e o botão fica colado embaixo: ele não pode fugir do dedo nem do mouse quando a melhoria muda */
 #inf{display:flex;flex-direction:column;min-height:202px}#inf .b{margin-top:auto}
 @media(min-width:380px) and (max-width:759px){#inf{min-height:180px}}@media(min-width:760px) and (max-width:1150px){#inf{min-height:220px}}@media(min-width:1500px){#inf{min-height:176px}}
+.ac.novo{background:none}.ac.novo .px{width:48px}

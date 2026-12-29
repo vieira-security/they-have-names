@@ -8,7 +8,7 @@ const maxN=i=>Core.affordable(preco(i),S.b);
 const teto=i=>S.des==='mini'?Math.max(0,25-S.g[i]):1/0;
 const qn=i=>Math.max(1,Math.min(teto(i),qtd||maxN(i)));
 const mil=Core.milestoneBonus;
-const u=k=>S.u[k]?1:0,gu=i=>2**(u('g'+i+'a')+u('g'+i+'b')+u('g'+i+'c')+u('g'+i+'e')+u('g'+i+'f')+u('g'+i+'g'))*(u('g'+i+'d')?1.5:1);
+const u=k=>S.u[k]?1:0,gu=i=>2**(u('g'+i+'a')+u('g'+i+'b')+u('g'+i+'c')+u('g'+i+'e')+u('g'+i+'f')+u('g'+i+'g')+u('g'+i+'h')+u('g'+i+'i'))*(u('g'+i+'d')?1.5:1);
 /* saves antigos: a semente passou a valer mais cara. Quem já tem poder na árvore não perde nenhum */
 let pesou=0;const migra=s=>{if(!s.mg){s.sem=Math.round(s.sem*3.5);s.mg=1}if(s.mg<2){if(s.sem)pesou=1;s.gas=NOS.reduce((q,x)=>q+(s.tree[x[0]]?x[3]:0),0);if(s.sem)s.sem=Math.max(1,Math.round(s.sem/12));s.gas=Math.min(s.gas,s.sem);s.mg=2}if(s.mg<3){if(s.run>600||s.res)pesou=1;s.zt=s.dt=0;s.mg=3}};
 const recado=()=>{if(pesou)diz('Universo maior','O jogo ficou bem mais longo: tudo custa mais e o fim está mais distante. Seus poderes e conquistas continuam.');pesou=0};

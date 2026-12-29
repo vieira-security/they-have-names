@@ -14,7 +14,7 @@ crua:A=>{A.s(12,13,10,8,PO,.05);for(const[x,y]of[[7,12],[14,9],[15,17],[9,18]]){
 const MI24={};for(const k in M24)MI24[k]=img(ARTE[k]||px(24,24,M24[k]));
 /* junta um desenho e um selo; o selo é riscado numa grade de 24 */
 const cola=(a,b)=>{const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.scale(2,2);x.imageSmoothingEnabled=false;x.drawImage(a,0,0,24,24);b(x);return img(c)};
-GEN.forEach((g,i)=>[0,1,2,3,4,5,6].forEach(t=>{const cs=[['#e8a468','#b06a34'],FE,AM,VD,VM,['#fff','#443b36'],['#c9b2cd','#7a4fa0']][t],s=px(24,24,A=>{A.e(18.5,18.5,5.5,5.5,K);A.e(18.5,18.5,4.6,4.6,cs[1]);A.p([[18.5,15],[22,18.6],[15,18.6]],'#fff');A.r(17,18,3,3,'#fff')});UI['g'+i+'abcdefg'[t]]=cola(SG[i],c=>c.drawImage(s,0,0))}));
+GEN.forEach((g,i)=>[0,1,2,3,4,5,6,7,8].forEach(t=>{const cs=[['#e8a468','#b06a34'],FE,AM,VD,VM,['#fff','#443b36'],['#c9b2cd','#7a4fa0'],['#b9ecf2','#1f8ba3'],['#ffd0e6','#c2307d']][t],s=px(24,24,A=>{A.e(18.5,18.5,5.5,5.5,K);A.e(18.5,18.5,4.6,4.6,cs[1]);A.p([[18.5,15],[22,18.6],[15,18.6]],'#fff');A.r(17,18,3,3,'#fff')});UI['g'+i+'abcdefghi'[t]]=cola(SG[i],c=>c.drawImage(s,0,0))}));
 /* ícones das melhorias extras: um desenho base e um símbolo no canto */
 {const SI={mais:A=>{A.r(4,1,2,8,'#fff');A.r(1,4,8,2,'#fff')},dois:A=>{for(const x of[1,6]){A.r(x,2,1,1,'#fff')}A.p([[1,1],[3,1],[9,9],[7,9]],'#fff');A.p([[7,1],[9,1],[3,9],[1,9]],'#fff')},raio:A=>A.p([[5,0],[1,6],[4,6],[3,10],[9,4],[6,4],[7,0]],AM[1]),gota:A=>{A.p([[5,0],[1,6],[9,6]],FE[1]);A.e(5,6.4,3.8,3.2,FE[1])},relog:A=>{A.e(5,5,4.6,4.6,'#fff');A.r(4,2,1,4,K);A.r(4,5,3,1,K)},seta:A=>{A.p([[5,0],[10,5],[0,5]],'#fff');A.r(3,5,4,4,'#fff')},estr:A=>A.p([[5,0],[6.4,3.4],[10,4],[7.2,6.2],[8.2,10],[5,7.8],[1.8,10],[2.8,6.2],[0,4],[3.6,3.4]],AM[1]),cor:A=>{A.e(3,3.4,2.6,2.6,VM[1]);A.e(7,3.4,2.6,2.6,VM[1]);A.p([[.6,4.6],[9.4,4.6],[5,9.6]],VM[1])}};
 const BA={pan:'pan',our:'our',bes:'bes',plac:'plac',trof:'trof',muda:'muda',m0:'dedo',m1:'mbr',m2:'bio',m3:'mou',m4:'dcos'};
@@ -22,5 +22,5 @@ const bola=(c,x,y,r,k='#371a12')=>{c.fillStyle=k;for(let j=0;j<24;j++)for(let i=
 for(const x of UPS){const k=x[8]?.k,s=x[8]?.s;
   if(k){const a=ARTE[BA[k[0]]],q=com(poucas,()=>px(10,10,A=>SI[k[1]](A),0));UI[x[0]]=cola(a,c=>{bola(c,18,18,6);c.drawImage(q,14,14,8,8)})}
   if(s)UI[x[0]]=cola(SG[s[0]],c=>{bola(c,16.5,16.5,7.5);bola(c,16.5,16.5,6.6,'#d3c8b6');c.drawImage(SG[s[1]],11,11,12,12)})}}
-
-
+/* conquistas que ainda não estão na folha desenhada usam o ícone da melhoria correspondente */
+const ACI={mil:'g1d',g150:'g4g',h200:'g0h',g50t:'g8d',u140:'f1',arv30:'n2',arv60:'n4',sex:'g9i',h250:'g0i',g200b:'g6h',g250:'g5i',vid100:'n3',mil2:'g1g'};
