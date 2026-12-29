@@ -1,4 +1,4 @@
-/** Easter Sunday, at local midnight (Meeus). Carnival is counted from it. */
+/** Easter Sunday, at local midnight (Meeus). Ash Wednesday is counted from it. */
 export function easter(year: number): Date {
   const a = year % 19, b = Math.floor(year / 100), c = year % 100;
   const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
@@ -9,15 +9,8 @@ export function easter(year: number): Date {
 
 const from = (day: Date, days: number): Date => new Date(day.getFullYear(), day.getMonth(), day.getDate() + days);
 
-/** The first Carnival of the game opened early, on December 29, 2026. */
-const EARLY_START = new Date(2026, 11, 29);
-
-/** Carnival runs from 11 days before Carnival Tuesday to the Sunday after it, in the player's own calendar. */
-export function inCarnival(now: Date): boolean {
-  const tuesday = from(easter(now.getFullYear()), -47), end = from(tuesday, 6);
-  if (now >= EARLY_START && now < from(easter(2027), -41)) return true;
-  return now >= from(tuesday, -11) && now < end;
-}
+/** A season lasts the whole month of its holiday, in the player's own calendar. Carnival is February. */
+export const inCarnival = (now: Date): boolean => now.getMonth() === 1;
 
 export function isAshWednesday(now: Date): boolean {
   const day = from(easter(now.getFullYear()), -46);
