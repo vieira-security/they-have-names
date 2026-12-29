@@ -10,9 +10,10 @@ const tempo=s=>{const m=Math.ceil(s/60);return m<2?'1 min':m<60?m+' min':m<2880?
 const falta=()=>Math.max(0,(S.ex.f-Date.now())/1000);
 const dur=e=>e[3]*(tem('e1')?.7:1);
 function parte(i){const e=EXP[i];if(S.ex||!e||e[4]>S.era)return 0;const novas=[0,1,2].filter(j=>!S.mu[e[7][j][0]]);S.ex={d:i,i:novas.length&&(tem('e3')||R()<.8)?pick(novas):R()*3|0,f:Date.now()+dur(e)*1000,v:0};diz('Boa viagem',DIARIO[0]);return 1}
-function volta(){if(S.ex&&!S.ex.v&&!falta()){S.ex.v=1;diz('Elas voltaram','A expedição chegou e trouxe alguma coisa. Veja em Equipe.');toca('era');build();save()}}
-function boxExp(){if(S.era<5&&!S.ex)return'';let h='<div class="bx" id="exp"><div class="ma">'+img(ARTE.mala)+'<h2>Expedições</h2></div>';
+function volta(){if(S.ex&&!S.ex.v&&!falta()){S.ex.v=1;diz('Elas voltaram','A expedição chegou e trouxe alguma coisa. Abra a mala, lá em cima.');toca('era');build();save()}}
+function boxExp(){let h='<div id="exp"><div class="ma">'+img(ARTE.mala)+'<h2>Expedições</h2></div>';
   if(S.ex){const e=EXP[S.ex.d];h+=S.ex.v||!falta()?`<p>A turma voltou: ${e[1]}. Tem alguma coisa se mexendo na mala.</p><button class="b y" data-k="erec">Abrir a mala</button>`:`<p><b>${e[1]}</b></p><span class="g"><i id="exb"></i></span><p id="ext"></p><p id="exd"></p>`}
+  else if(S.era<5)h+='<p>As expedições abrem na Era 6. As peças do museu ficam com você em todas as vidas.</p>';
   else h+=`<p>Mande uma turma e volte depois. O tempo passa mesmo com o jogo fechado.</p>`+EXP.map((e,i)=>e[4]<=S.era?card('e'+i,e[1],e[2],tempo(dur(e))):e[4]===S.era+1?`<div class="c off"><h3>???</h3><span class="p">Era ${e[4]+1}</span></div>`:'').join('');
   return h+`<h2>Museu: ${nMu()} de ${RELIQ.length}</h2><p>Cada peça rende +${2+tem('p10')}% de produção para sempre.</p><div id="mus">${RELIQ.map(r=>`<span class="${S.mu[r[0]]?'':'sb'}" ${S.mu[r[0]]?`title="${r[1]}"`:''}>${RI[r[0]]}</span>`).join('')}</div></div>`}
 function abreMala(){if(!S.ex||falta())return;const x=S.ex,e=EXP[x.d],r=e[7][x.i],g=segs(e[3]*e[5]*(1+tem('e2'))),tem1=S.mu[r[0]];

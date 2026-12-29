@@ -33,7 +33,7 @@ test('out of season nothing changes, but the pieces already found keep paying', 
   expect(await catchOne(page, .01)).not.toBe('Party potato');
   await page.clock.runFor(1000);
   await page.evaluate(() => window.batata.vai('alb'));
-  await expect(page.locator('#fol')).toContainText('come back next Carnival');
+  await expect(page.locator('#fol')).toContainText('come back in February');
   await expect(page.locator('[data-k=ofes]')).toHaveCount(0);
   const [one, none] = await page.evaluate(() => { const S = window.batata.S, a = window.batata.pps(); S.cn = {}; return [a, window.batata.pps()]; });
   expect(one! / none!).toBeCloseTo(1.01, 4);
