@@ -20,6 +20,7 @@
   "ui/narrator-and-news",
   "ui/tutorial",
   "ui/progressive-reveal",
+  "ui/patch",
   "ui/screens",
   "systems/actions",
   "ui/tree-screen",
