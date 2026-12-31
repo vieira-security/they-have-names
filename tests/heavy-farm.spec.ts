@@ -30,7 +30,7 @@ test('the field takes turns: one frame never draws the whole crowd', async ({ pa
   await page.waitForTimeout(1500);
   const most = await page.evaluate(() => (window as unknown as { most: number }).most);
   expect(most).toBeGreaterThan(20);
-  expect(most).toBeLessThan(500); // about 900 potatoes are on the screen
+  expect(most).toBeLessThan(300); // each generator draws 25 at most, however many the farm has
 });
 
 test('a slow device makes the drawing lighter by itself, and the report says so', async ({ page }) => {

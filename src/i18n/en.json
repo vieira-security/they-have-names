@@ -1358,7 +1358,6 @@
   "Fazenda maior": "A Bigger Farm",
   "28 melhorias para quem chega a 200 e a 250 unidades.": "28 upgrades for reaching 200 and 250 units.",
   "13 conquistas novas.": "13 new achievements.",
-  "A lavoura mostra até 150 unidades de cada gerador.": "The field shows up to 150 units of each generator.",
   "O jogo não trava mais depois de sair da árvore.": "No more hitches after leaving the tree.",
   "O botão de comprar não foge mais quando você troca de melhoria.": "The buy button no longer runs away when you switch upgrades.",
   "Batata foliã: pegue uma no ar e ela pode deixar uma peça da fantasia.": "Party potatoes: catch one in the air and it may leave a costume piece.",
@@ -1380,8 +1379,8 @@
   "Expedições e museu ganharam uma aba própria, na mala lá em cima.": "Expeditions and the museum have their own tab, in the suitcase at the top.",
   "No site, um aviso aparece quando sai uma versão nova.": "On the website, a notice shows up when a new version is out.",
   "A tela não treme mais a cada compra.": "The screen no longer shakes with every purchase.",
-  "O jogo não fica mais pesado no fim, com a fazenda cheia e em telas grandes.": "The game no longer gets heavy near the end, with a full farm and on big screens.",
   "Diagnóstico copiado": "Report Copied",
-  "Cole na mensagem e mande.": "Paste it in a message and send it."
+  "Cole na mensagem e mande.": "Paste it in a message and send it.",
+  "O jogo não fica mais pesado no fim. A lavoura desenha até 25 de cada gerador, mas todos continuam produzindo.": "The game no longer gets heavy near the end. The field draws up to 25 of each generator, but all of them keep producing."
  }
 }
