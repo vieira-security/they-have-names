@@ -113,6 +113,7 @@ export function secure(html) {
 /** The test channel must never touch a real player's progress, so it gets its own save key and cache. */
 const beta = text => text
   .replaceAll("'batata-clicker'", "'batata-clicker-beta'")
+  .replace('const TESTE=null;', () => `const TESTE=${read('src/beta/era8.json').trim()};`)
   .replaceAll("'thn-", "'thnbeta-")
   .replace('</title>', ' (beta)</title><meta name="robots" content="noindex">');
 
