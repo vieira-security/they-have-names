@@ -28,7 +28,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonte.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* quem chega sem português no aparelho vai para a versão em inglês; a escolha feita nas opções vale mais */
-try{const i=localStorage.getItem('batata-idioma');if(/^#fazenda=/.test(location.hash)){if(!i)localStorage.setItem('batata-idioma','pt')}else if(i==='en'||!i&&!localStorage.getItem('batata-clicker')&&!/^pt/i.test(navigator.language)){localStorage.setItem('batata-idioma','en');location.replace('en/')}}catch{}</script>
+try{const i=localStorage.getItem('batata-idioma');if(/^#fazenda=/.test(location.hash)){if(!i)localStorage.setItem('batata-idioma','pt')}else if(i==='en'||!i&&!localStorage.getItem('batata-clicker')&&!/^pt/i.test(navigator.language)){localStorage.setItem('batata-idioma','en');location.replace('en/'+location.search)}}catch{}</script>
 <style>{{style:01-font}}</style>
 <style>{{style:02-base}}</style></head><body><div id="app" data-raiz="">
 

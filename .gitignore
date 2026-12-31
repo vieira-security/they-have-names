@@ -12,3 +12,4 @@ android/key.properties
 test-results/
 playwright-report/
 .DS_Store
+dist-beta/

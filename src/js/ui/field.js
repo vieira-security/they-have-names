@@ -3,12 +3,12 @@
 const PE0=SG.map(c=>{const d=c.getContext('2d').getImageData(0,0,48,48).data;let y=47;for(;y;y--){let v=0;for(let i=0;i<48;i++)v|=d[(y*48+i)*4+3];if(v)break}return 47-y});
 /* tamanho de cada um na plantação */
 const TG=[18,18,23,26,22,26,26,26,24,24,24,23,23,23];
-/* cada lote mostra até 150: quanto mais gente, mais fileiras e menor cada um. [até quantos, fileiras, tamanho máximo, distância entre fileiras] */
-const LOTA=150,FILAS=[[20,2,99,13],[36,2,21,13],[75,4,16.5,9.5],[LOTA,5,13.5,8]];
+/* cada lote mostra até 25, por mais que a pessoa tenha: acima disso o celular não acompanhava. [até quantos, fileiras, tamanho máximo, distância entre fileiras] */
+const LOTA=25,FILAS=[[20,2,99,13],[LOTA,2,21,13]];
 const nasc=GEN.map(()=>[]),cont=GEN.map(()=>-1),lugar=GEN.map(()=>[]);/* cada lote tem seu ritmo: quanto mais gente, menos vezes por segundo. E eles se revezam: por quadro, só os mais atrasados, até uns 170 desenhos */
 const feito=GEN.map(()=>-9);
 function lavoura(t){const pn=$('vit'),a=pn.scrollTop,b=a+pn.clientHeight,vez=[];if(!pn.clientHeight)return;
-  for(const el of pn.querySelectorAll('.lt')){const o=el.offsetTop;if(o+112<a||o>b)continue;const i=+el.dataset.l,n=S.g[i],p=(n<=20?1/32:n<=75?1/22:1/16)*LEVE[eco],at=(t-feito[i])/p;if(at>=1||at<0||!el.firstChild.width)vez.push([at<0?99:at,el])}
+  for(const el of pn.querySelectorAll('.lt')){const o=el.offsetTop;if(o+112<a||o>b)continue;const i=+el.dataset.l,n=S.g[i],p=(n<=20?1/32:1/24)*LEVE[eco],at=(t-feito[i])/p;if(at>=1||at<0||!el.firstChild.width)vez.push([at<0?99:at,el])}
   vez.sort((x,y)=>y[0]-x[0]);let peso=0;
   for(const[,el]of vez){const i=+el.dataset.l;if(peso&&peso+Math.min(LOTA,S.g[i])>170)break;const anda=Math.min(1,Math.max(0,Math.min(.25,t-feito[i]))*7);feito[i]=t;const c=el.firstChild,w=el.clientWidth;if(c.width!==Math.round(w*DP)){c.width=Math.round(w*DP);c.height=Math.round(112*DP)}
     const n=Math.min(LOTA,S.g[i]),[,R0,mx,dy]=FILAS.find(q=>n<=q[0]);if(cont[i]<0)cont[i]=n;for(let k=cont[i];k<n;k++)nasc[i][k]=t+(k-cont[i])*Math.min(.04,1/(n-cont[i]));cont[i]=n;
@@ -53,7 +53,7 @@ let q0=0;function quadro(ms){requestAnimationFrame(quadro);if(!started)return;fo
   const vivo=ms-ultT<900||Math.abs(sq0)>.01,d=Math.min(.12,t-q0);if(t-q0>=(vivo?PAL_A:PAL_P)[eco]-.003||t<q0){q0=t;try{palco(t,d)}catch(e){falha(e,'palco')}}
   try{lavoura(t)}catch(e){falha(e,'lavoura')}
   mostra=mostra<0||Math.abs(S.b-mostra)<1?S.b:mostra+(S.b-mostra)*.17;set('nb',F(mostra))}
-const med=()=>{const DR=devicePixelRatio||1;DP=DR;L2=Math.round(2*DP)/DP;for(const[n,v]of[['--u',2],['--u1',1.55],['--u3',3]])document.documentElement.style.setProperty(n,Math.max(1,Math.round(v*DR))/DR*24+'px');if(eco>1&&DR>1){DP=DR/2;L2=Math.max(1,Math.round(2*DP))/DP}W=$('stage').clientWidth;H=$('stage').clientHeight;cv.width=Math.round(W*DP);cv.height=Math.round(H*DP);cena()};
+const med=()=>{const DR=devicePixelRatio||1;DP=DR;L2=Math.round(2*DP)/DP;for(const[n,v]of[['--u',2],['--u1',1.55],['--u3',3]])document.documentElement.style.setProperty(n,Math.max(1,Math.round(v*DR))/DR*24+'px');if((eco>1||cel())&&DR>=2||eco>1&&DR>1){DP=DR/2;L2=Math.max(1,Math.round(2*DP))/DP}W=$('stage').clientWidth;H=$('stage').clientHeight;cv.width=Math.round(W*DP);cv.height=Math.round(H*DP);cena()};
 matchMedia('(max-width:759px)').addEventListener('change',()=>{if(started)build()});
 const obs=new ResizeObserver(med);obs.observe($('stage'));
 addEventListener('pointermove',e=>{const r=$('pot').getBoundingClientRect();olX=Math.max(-1,Math.min(1,(e.clientX-r.x-r.width/2)/160));olY=Math.max(-1,Math.min(1,(e.clientY-r.y-r.height/2)/160))},{passive:true});
