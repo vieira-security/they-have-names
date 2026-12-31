@@ -15,6 +15,7 @@
   "art/palette",
   "art/sprites",
   "ui/stage",
+  "ui/pace",
   "ui/field",
   "ui/menu-icons",
   "ui/narrator-and-news",

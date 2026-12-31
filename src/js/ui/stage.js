@@ -19,7 +19,7 @@ function palco(t,d){
   if([3,6,7].includes(e))for(let i=0;i<14;i++){if(Math.sin(t*2+i*2.4)>.3){X.fillStyle='#fff';const x=ha(i+31)*W,y=ha(i+77)*chao*P*.8;X.fillRect(x-P,y,P*3,P);X.fillRect(x,y-P,P,P*3)}}
   if(e===7)for(const[a,b,z]of[[.12,.62,1],[.88,.4,1]])spr(giro(SG[9],calm?0:t*.4*z,32),W*a,chao*P*b,P/2);
   /* chuva de batatas */
-  if(!calm){const n=Math.min(W>500||H>600?26:12,3+Math.round(Math.log10(1+pps())*2));while(CH.length<n)CH.push({x:R()*W,y:-R()*H,v:45+R()*45,r:R()*6,w:R()*3-1.5});
+  if(!calm){const n=eco>1?0:Math.min(W>500||H>600?26:12,3+Math.round(Math.log10(1+pps())*2));while(CH.length<n)CH.push({x:R()*W,y:-R()*H,v:45+R()*45,r:R()*6,w:R()*3-1.5});
     for(let i=CH.length;i--;){const o=CH[i];o.y+=o.v*d;o.r+=o.w*d;if(o.y>chao*P){if(CH.length>n){CH.splice(i,1);continue}o.y=-20;o.x=R()*W}X.globalAlpha=Math.min(.6,(chao*P-o.y)/80);spr(giro(PQT[S.tp],o.r,8),o.x,o.y);X.globalAlpha=1}}
   carnavalFundo(t,d);
   /* plateia */

@@ -2,7 +2,8 @@
 let started=0,lt=0,ls=0;
 function save(){S.last=Date.now();try{localStorage.setItem('batata-clicker',JSON.stringify(S))}catch{}}
 function calor(d){if(quente>0)quente=Math.max(0,quente-d);else if(frio>0){frio=Math.max(0,frio-d);if(!frio)diz('Esfriou','Dá para ferver a batata de novo.')}else if(performance.now()-ultT>900)combo=Math.max(0,combo-d*.1)}
-function loop(){const n=Date.now(),d=(n-lt)/1000;lt=n;if(S.asc)return;if(d>30){ausente(d);step(.1)}else step(Math.min(d,30));
+function loop(){try{volta1()}catch(e){falha(e,'loop')}}
+function volta1(){const n=Date.now(),d=(n-lt)/1000;lt=n;if(S.asc)return;if(d>30){ausente(d);step(.1)}else step(Math.min(d,30));
   calor(d);if(!document.hidden&&d<5)ocioso+=d;if(d<5)sustos(d);
   if(!document.hidden&&d<5){const livreJ=!D&&!praga&&!$('dlg').open&&!emCena&&!$('fim').className;proxR-=d;if(!S.gre)proxP-=d;if(S.era>=3&&!D)proxD-=d;
     if(chamaG&&livreJ){chamaG=0;if(S.gre)greve()}else if(livreJ){
@@ -20,6 +21,6 @@ function start(){
   lt=Date.now();roda();setInterval(loop,100);if(S.asc)arvore(1);prepara();if(escolhe)duasFazendas(veio);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else temVersao()});setInterval(temVersao,6e4);setTimeout(temVersao,15e3)}
 /* para testar no console: batata.S.b=1e9, batata.passa(60), batata.rara(), batata.novaPraga(), batata.novaDecisao(), batata.greve() */
-window.batata={temVersao,NOVI,telaOuro,voltar,parte,abreMala,volta,EXP,proxima,tempo,cartao,quadroCena,escreve,final,cenaEra,ausente,codigo,limpo,TIPOS,DES,quente:()=>quente,efs,UI,ACH,get frio(){return frio},set frio(v){frio=v},get S(){return S},passa:s=>{for(let i=0;i<s;i++)step(1);draw()},act,vai,cost,pps,clique,alvo,sementes,vis,gu,ERAS,GEN,UPS,DIR,NOS,rara,novaPraga,novaDecisao,greve,responde,cena,build,palco,lavoura,get D(){return D}};
+window.batata={diagnostico,falha,get eco(){return eco},temVersao,NOVI,telaOuro,voltar,parte,abreMala,volta,EXP,proxima,tempo,cartao,quadroCena,escreve,final,cenaEra,ausente,codigo,limpo,TIPOS,DES,quente:()=>quente,efs,UI,ACH,get frio(){return frio},set frio(v){frio=v},get S(){return S},passa:s=>{for(let i=0;i<s;i++)step(1);draw()},act,vai,cost,pps,clique,alvo,sementes,vis,gu,ERAS,GEN,UPS,DIR,NOS,rara,novaPraga,novaDecisao,greve,responde,cena,build,palco,lavoura,get D(){return D}};
 start();
 }

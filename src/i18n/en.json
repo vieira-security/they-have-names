@@ -263,7 +263,9 @@
   "'Expedições','Elas querem viajar. Escolha o destino na mala, lá em cima.'": "'Expeditions','They want to travel. Pick a destination in the suitcase at the top.'",
   "<p>As expedições abrem na Era 6. As peças do museu ficam com você em todas as vidas.</p>": "<p>Expeditions open in Era 6. Museum pieces stay with you in every life.</p>",
   "Tem versão nova. <b>Atualizar</b>": "New version available. <b>Update</b>",
-  "aria-label=\"Agora não\"": "aria-label=\"Not now\""
+  "aria-label=\"Agora não\"": "aria-label=\"Not now\"",
+  ">Copiar diagnóstico<": ">Copy report<",
+  "<h2>Diagnóstico</h2><p>Copie o texto abaixo.</p>": "<h2>Report</h2><p>Copy the text below.</p>"
  },
  "falas": {
   "Quintal": "Backyard",
@@ -1377,6 +1379,9 @@
   "Batatas foliãs estão soltas até o fim de fevereiro. Pegue uma!": "Party potatoes are on the loose until the end of February. Catch one!",
   "Expedições e museu ganharam uma aba própria, na mala lá em cima.": "Expeditions and the museum have their own tab, in the suitcase at the top.",
   "No site, um aviso aparece quando sai uma versão nova.": "On the website, a notice shows up when a new version is out.",
-  "A tela não treme mais a cada compra.": "The screen no longer shakes with every purchase."
+  "A tela não treme mais a cada compra.": "The screen no longer shakes with every purchase.",
+  "O jogo não fica mais pesado no fim, com a fazenda cheia e em telas grandes.": "The game no longer gets heavy near the end, with a full farm and on big screens.",
+  "Diagnóstico copiado": "Report Copied",
+  "Cole na mensagem e mande.": "Paste it in a message and send it."
  }
 }

@@ -5,9 +5,12 @@ const PE0=SG.map(c=>{const d=c.getContext('2d').getImageData(0,0,48,48).data;let
 const TG=[18,18,23,26,22,26,26,26,24,24,24,23,23,23];
 /* cada lote mostra até 150: quanto mais gente, mais fileiras e menor cada um. [até quantos, fileiras, tamanho máximo, distância entre fileiras] */
 const LOTA=150,FILAS=[[20,2,99,13],[36,2,21,13],[75,4,16.5,9.5],[LOTA,5,13.5,8]];
-const nasc=GEN.map(()=>[]),cont=GEN.map(()=>-1),lugar=GEN.map(()=>[]);let lt0=0,peso=0,pula=false;/* muita gente na tela: desenha um quadro sim, outro não, para poupar bateria */
-function lavoura(t){if(peso>160&&(pula=!pula))return;peso=0;const anda=Math.min(1,Math.max(0,t-lt0)*7);lt0=t;const pn=$('vit'),a=pn.scrollTop,b=a+pn.clientHeight;
-  for(const el of pn.querySelectorAll('.lt')){const o=el.offsetTop;if(o+112<a||o>b)continue;const i=+el.dataset.l,c=el.firstChild,w=el.clientWidth;if(c.width!==Math.round(w*DP)){c.width=Math.round(w*DP);c.height=Math.round(112*DP)}
+const nasc=GEN.map(()=>[]),cont=GEN.map(()=>-1),lugar=GEN.map(()=>[]);/* cada lote tem seu ritmo: quanto mais gente, menos vezes por segundo. E eles se revezam: por quadro, só os mais atrasados, até uns 170 desenhos */
+const feito=GEN.map(()=>-9);
+function lavoura(t){const pn=$('vit'),a=pn.scrollTop,b=a+pn.clientHeight,vez=[];if(!pn.clientHeight)return;
+  for(const el of pn.querySelectorAll('.lt')){const o=el.offsetTop;if(o+112<a||o>b)continue;const i=+el.dataset.l,n=S.g[i],p=(n<=20?1/32:n<=75?1/22:1/16)*LEVE[eco],at=(t-feito[i])/p;if(at>=1||at<0||!el.firstChild.width)vez.push([at<0?99:at,el])}
+  vez.sort((x,y)=>y[0]-x[0]);let peso=0;
+  for(const[,el]of vez){const i=+el.dataset.l;if(peso&&peso+Math.min(LOTA,S.g[i])>170)break;const anda=Math.min(1,Math.max(0,Math.min(.25,t-feito[i]))*7);feito[i]=t;const c=el.firstChild,w=el.clientWidth;if(c.width!==Math.round(w*DP)){c.width=Math.round(w*DP);c.height=Math.round(112*DP)}
     const n=Math.min(LOTA,S.g[i]),[,R0,mx,dy]=FILAS.find(q=>n<=q[0]);if(cont[i]<0)cont[i]=n;for(let k=cont[i];k<n;k++)nasc[i][k]=t+(k-cont[i])*Math.min(.04,1/(n-cont[i]));cont[i]=n;
     const x=c.getContext('2d');x.setTransform(DP*L2,0,0,DP*L2,0,Math.round((112-56*L2)*DP));x.imageSmoothingEnabled=false;const g=w/L2;for(let q=0;q<g;q+=96)x.drawImage(LO[i],q,0);
     const cl=Math.ceil(n/R0),pz=R0===2?9:0,ps=Math.min(25,(g-34)/Math.max(1,cl-1+(R0>2?.5:0)));lugar[i].length=n;peso+=n;
@@ -44,11 +47,13 @@ function lavoura(t){if(peso>160&&(pula=!pula))return;peso=0;const anda=Math.min(
       if((i===3||i===2)&&m&&k%(R0-1)===0){const u=(m*.8+ha(k))%1;x.globalAlpha=1-u;x.drawImage(FU,ux+(i===3?8+k%4:4)+u*4,uy-(i===3?4:0)-u*13,4+u*5,4+u*5);x.globalAlpha=1}
       if(i===5&&m&&k%3===0){const u=(m*.5+ha(k))%1;x.globalAlpha=1-u;x.fillStyle='#fff3a0';x.fillRect(ux+10+Math.sin(u*9)*2,uy-u*12,2,4);x.fillRect(ux+10+Math.sin(u*9)*2,uy-u*12,4,1);x.globalAlpha=1}}
   }}
-let q0=0;function quadro(ms){requestAnimationFrame(quadro);const t=ms/1000,d=Math.min(.05,t-q0);q0=t;if(!started)return;
+let q0=0;function quadro(ms){requestAnimationFrame(quadro);if(!started)return;folego(ms);const t=ms/1000;
   if($('asc').className)return;/* a árvore cobre a tela toda: não gasta bateria com o que ninguém vê */
-  palco(t,d);lavoura(t);
-  mostra=mostra<0||Math.abs(S.b-mostra)<1?S.b:mostra+(S.b-mostra)*Math.min(1,d*11);set('nb',F(mostra))}
-const med=()=>{DP=devicePixelRatio||1;L2=Math.round(2*DP)/DP;for(const[n,v]of[['--u',2],['--u1',1.55],['--u3',3]])document.documentElement.style.setProperty(n,Math.max(1,Math.round(v*DP))/DP*24+'px');W=$('stage').clientWidth;H=$('stage').clientHeight;cv.width=Math.round(W*DP);cv.height=Math.round(H*DP);cena()};
+  /* o palco só corre a 60 quadros logo depois de um toque ou com o mouse em cima; parado, metade disso não se nota */
+  const vivo=ms-ultT<900||Math.abs(sq0)>.01,d=Math.min(.12,t-q0);if(t-q0>=(vivo?PAL_A:PAL_P)[eco]-.003||t<q0){q0=t;try{palco(t,d)}catch(e){falha(e,'palco')}}
+  try{lavoura(t)}catch(e){falha(e,'lavoura')}
+  mostra=mostra<0||Math.abs(S.b-mostra)<1?S.b:mostra+(S.b-mostra)*.17;set('nb',F(mostra))}
+const med=()=>{const DR=devicePixelRatio||1;DP=DR;L2=Math.round(2*DP)/DP;for(const[n,v]of[['--u',2],['--u1',1.55],['--u3',3]])document.documentElement.style.setProperty(n,Math.max(1,Math.round(v*DR))/DR*24+'px');if(eco>1&&DR>1){DP=DR/2;L2=Math.max(1,Math.round(2*DP))/DP}W=$('stage').clientWidth;H=$('stage').clientHeight;cv.width=Math.round(W*DP);cv.height=Math.round(H*DP);cena()};
 matchMedia('(max-width:759px)').addEventListener('change',()=>{if(started)build()});
 const obs=new ResizeObserver(med);obs.observe($('stage'));
 addEventListener('pointermove',e=>{const r=$('pot').getBoundingClientRect();olX=Math.max(-1,Math.min(1,(e.clientX-r.x-r.width/2)/160));olY=Math.max(-1,Math.min(1,(e.clientY-r.y-r.height/2)/160))},{passive:true});
