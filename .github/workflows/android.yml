@@ -17,7 +17,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21 }
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6
         with: { gradle-version: 8.14.3 }
       - run: npm ci
       - run: gradle -p android --console=plain assembleRelease lintRelease
